@@ -2564,9 +2564,16 @@ function gwEnter(user, prefetch){
   }, e => { fbUser = null; authUser = null; throw e; });
 }
 function gwSignOut(){
-  fbUser = null; authUser = null; gwHeld = {};
+  gwDropLocal();
   return fbMod && fbAuth ? fbMod.signOut(fbAuth).catch(() => {}) : Promise.resolve();
 }
+// What this page holds, without touching the Google sign-in.
+function gwDropLocal(){ fbUser = null; authUser = null; gwHeld = {}; }
+// A failure on the way in. The sign-in is kept in localStorage and shared with every open tab of the
+// suite, so signing out is this page's to do only when the sign-in itself was refused (401) or this
+// account was (403). A gateway that could not answer is its own trouble: 2026-12-05, a blocked API key
+// made it answer 401 to everything, and opening Telos signed every other suite tab out.
+function gwDropAfter(e){ return e && (e.status === 401 || e.status === 403) ? gwSignOut() : Promise.resolve(gwDropLocal()); }
 
 // ── 8 hours without use signs you out, in every tab of the suite (same key as Ergon and Arete) ──
 const GW_IDLE_MS = 8 * 3600 * 1000, GW_LAST_KEY = 'paideia_last_active';
@@ -2817,7 +2824,7 @@ async function handleGoogleSignIn() {
     const user = await gwSignIn();
     await enterFacultyApp(user);
   } catch(e) {
-    if (fbUser || authUser) await gwSignOut();
+    await gwDropAfter(e);
     showWall('ready', (e && e.message) || '');
   }
 }
@@ -13463,7 +13470,7 @@ document.addEventListener('click', (e) => {
       return;
     }catch(e){
       console.warn('Telos: sign-in not restored -', e && e.message);
-      await gwSignOut();
+      await gwDropAfter(e);
       showWall('ready', e && e.status === 401 ? '' : ((e && e.message) || ''));
       return;
     }
