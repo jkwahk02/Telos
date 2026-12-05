@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Telos Student — Taejae University</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg:#f7f6f3; --surface:#fff; --surface2:#f2f1ed; --surface3:#eceae4;
   --border:rgba(0,0,0,0.08); --border-em:rgba(0,0,0,0.14);
   --text:#1a1916; --text2:#6b6960; --text3:#9e9c96;
-  --blue:#185FA5; --blue-l:#E6F1FB; --blue-m:#378ADD; --blue-b:#B5D4F4;
-  --amber:#854F0B; --amber-l:#FAEEDA; --amber-b:#EF9F27; --amber-d:#633806;
+  --blue:#185FA5; --blue-l:#E6F1FB; --blue-m:#185FA5; --blue-b:#B5D4F4;
+  --amber:#854F0B; --amber-l:#FAEEDA; --amber-b:#8A3A0A; --amber-d:#8A3A0A;
   --green:#3B6D11; --green-l:#EAF3DE; --green-b:#C0DD97;
   --red:#A32D2D; --red-l:#FCEBEB;
   --teal:#0F6E56; --teal-l:#E1F5EE; --teal-b:#5DCAA5;
@@ -73,14 +73,26 @@ button,input,select,textarea{font-family:inherit;}
 .fi{height:38px;border:1px solid var(--border-em);border-radius:var(--r);background:var(--surface2);font-size:14px;color:var(--text);padding:0 11px;outline:none;transition:border-color .15s;width:100%;}
 .fi:focus{border-color:var(--accent-m);}
 .btn-primary{height:40px;border-radius:var(--r);background:var(--accent);color:#fff;border:none;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s;width:100%;margin-top:4px;}
-.btn-primary:hover{background:#085041;}
+.btn-primary:hover{background:#0F4D86;}
 .login-err{font-size:12px;color:var(--red);text-align:center;min-height:16px;margin-bottom:4px;}
 
-/* PW CHANGE WALL */
-#pw-change-wall{display:none;position:fixed;inset:0;background:var(--bg);z-index:300;align-items:center;justify-content:center;}
 
-/* SETUP BANNER */
-#setup-banner{background:var(--amber-l);border-bottom:1px solid var(--amber-b);padding:9px 24px;font-size:13px;color:var(--amber-d);display:flex;align-items:center;gap:10px;}
+/* sign-in: Google with a Taejae account (same card as Ergon and Arete) */
+.wall{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;background:var(--bg);}
+.wcard{width:100%;max-width:420px;margin:0 16px;background:var(--surface);box-shadow:0 0 0 1px var(--border-em);}
+.wcard .wh{padding:32px 32px 20px;border-bottom:1px solid var(--border);}
+.wcard .wh .brand{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-family:'Marcellus','Times New Roman',serif;font-size:25px;font-weight:400;letter-spacing:.06em;color:var(--text);}
+.wcard .wh .brand .kw{font-size:16px;letter-spacing:.03em;color:var(--text2);}
+.wcard .wh .brand .kw::before{content:'· ';}
+.wcard .wh h2{font-weight:300;font-size:28px;letter-spacing:-.01em;margin:0;color:var(--text);}
+.wcard .wh p{margin:6px 0 0;color:var(--text2);font-size:15px;}
+.wcard .wform{padding:24px 32px 32px;display:flex;flex-direction:column;gap:12px;}
+.wcard .gbtn{min-height:48px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--border-em);background:var(--surface);color:var(--text);font-family:inherit;font-size:15px;font-weight:500;cursor:pointer;}
+.wcard .gbtn:hover{border-color:var(--text);}
+.wcard .gbtn:disabled{opacity:.6;cursor:default;}
+.wcard .gbtn[hidden]{display:none;}
+.wcard .hint{margin:0;font-size:13px;color:var(--text2);}
+.wcard .err{min-height:20px;font-size:14px;color:var(--red);}
 
 /* CARDS */
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;margin-bottom:12px;}
@@ -106,7 +118,7 @@ button,input,select,textarea{font-family:inherit;}
 
 /* BUTTONS */
 .btn-teal{font-size:17px;font-weight:600;padding:7px 16px;border-radius:var(--r);background:var(--accent);color:#fff;border:none;cursor:pointer;transition:background .12s;white-space:nowrap;}
-.btn-teal:hover{background:#085041;}
+.btn-teal:hover{background:#0F4D86;}
 .btn-teal:disabled{opacity:.4;cursor:default;}
 .btn-sm-teal{font-size:14px;font-weight:600;padding:5px 12px;border-radius:var(--r);background:var(--accent);color:#fff;border:none;cursor:pointer;}
 .btn-sm-teal:disabled{opacity:.4;cursor:default;}
@@ -221,7 +233,7 @@ button,input,select,textarea{font-family:inherit;}
 .meeting-meta{font-size:14px;color:var(--text2);margin-bottom:12px;}
 .agenda-box{background:var(--teal-l);border-radius:var(--r);padding:10px 12px;margin-bottom:10px;}
 .agenda-lbl{font-size:13px;font-weight:600;color:var(--teal);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
-.agenda-txt{font-size:17px;color:#085041;line-height:1.55;}
+.agenda-txt{font-size:17px;color:#0F4D86;line-height:1.55;}
 
 .slot-stack{display:flex;flex-direction:column;gap:6px;}
 .slot-opt{display:flex;align-items:center;border:1px solid var(--border-em);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:all .18s;background:var(--surface);}
@@ -237,7 +249,7 @@ button,input,select,textarea{font-family:inherit;}
 .slot-dt{flex:1;}
 .slot-date{font-size:13px;font-weight:500;}
 .slot-time{font-size:12px;color:var(--text2);}
-.slot-opt.on .slot-date{color:#085041;}
+.slot-opt.on .slot-date{color:#0F4D86;}
 .slot-divider{width:1px;height:42px;background:var(--border);}
 .slot-fmt{padding:0 13px;font-size:12px;color:var(--text3);}
 .no-slots{font-size:13px;color:var(--text3);font-style:italic;padding:12px 0;text-align:center;}
@@ -250,14 +262,14 @@ button,input,select,textarea{font-family:inherit;}
 .slot-cell{padding:6px 3px;border-radius:6px;border:1px solid var(--border-em);background:var(--surface2);cursor:pointer;text-align:center;transition:all .15s;user-select:none;position:relative;}
 .slot-cell:hover{border-color:var(--teal-b);}
 .slot-cell.on{background:var(--teal-l);border-color:var(--teal-b);border-width:1.5px;}
-.slot-cell.on .slot-cell-time{color:#085041;font-weight:500;}
+.slot-cell.on .slot-cell-time{color:#0F4D86;font-weight:500;}
 .slot-cell-tz{font-size:9px;color:var(--text3);margin-top:2px;}
 .slot-cell.on .slot-cell-tz{color:#185FA5;}
 .spop-tz{display:flex;flex-direction:column;gap:1px;text-align:right;}
 .spop-tz-line{font-size:11px;color:var(--text3);display:flex;align-items:center;gap:3px;justify-content:flex-end;}
 .spop-row.sel .spop-tz-line{color:var(--teal);}
 .tz-pill{font-size:9px;font-weight:600;padding:1px 4px;border-radius:3px;background:var(--gray-l);color:var(--gray-m);}
-.slot-cell.on .slot-cell-num{color:#085041;}
+.slot-cell.on .slot-cell-num{color:#0F4D86;}
 .slot-cell.disabled{opacity:.35;cursor:not-allowed;border-color:var(--border);}
 .slot-cell.disabled:hover{border-color:var(--border);}
 .slot-cell-num{font-size:12px;font-weight:500;margin-bottom:1px;white-space:nowrap;}
@@ -286,7 +298,7 @@ button,input,select,textarea{font-family:inherit;}
 .spop-row:hover .spop-bar,.spop-row.hov .spop-bar,.spop-row.sel .spop-bar{opacity:1;}
 .spop-lbl{font-size:12px;flex:1;}
 .spop-range{font-size:11px;color:var(--text3);}
-.spop-row.sel .spop-lbl{color:#085041;font-weight:500;}
+.spop-row.sel .spop-lbl{color:#0F4D86;font-weight:500;}
 .spop-row.sel .spop-range{color:var(--teal);}
 .spop-chk{width:14px;height:14px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;flex-shrink:0;opacity:0;}
 .spop-row.sel .spop-chk{opacity:1;}
@@ -433,7 +445,7 @@ button,input,select,textarea{font-family:inherit;}
 .help-hero-title{
   font-size:18px;
   font-weight:600;
-  color:#0C447C;
+  color:#0F4D86;
   margin-bottom:6px;
   letter-spacing:-0.01em;
 }
@@ -453,7 +465,7 @@ button,input,select,textarea{font-family:inherit;}
   flex-shrink:0;
 }
 .help-hero-btn:hover{
-  color:#0C447C;
+  color:#0F4D86;
   text-decoration:underline;
 }
 .help-hero-more{
@@ -616,9 +628,9 @@ button,input,select,textarea{font-family:inherit;}
 .btn-edit-slog{font-size:11px;padding:2px 9px;border-radius:var(--r);border:1px solid var(--border-em);background:var(--surface);color:var(--text2);cursor:pointer;font-family:inherit;transition:all .12s;}
 .btn-edit-slog:hover{background:var(--surface2);}
 .welcome-banner{background:var(--teal-l);border:1px solid var(--teal-b);border-radius:var(--r-lg);padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
-.welcome-name{font-size:15px;font-weight:600;color:#085041;margin-bottom:2px;}
+.welcome-name{font-size:15px;font-weight:600;color:#0F4D86;margin-bottom:2px;}
 .welcome-sub{font-size:12px;color:var(--teal);line-height:1.5;}
-.welcome-av{width:36px;height:36px;border-radius:50%;background:var(--teal-b);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#085041;flex-shrink:0;}
+.welcome-av{width:36px;height:36px;border-radius:50%;background:var(--teal-b);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#0F4D86;flex-shrink:0;}
 .gs-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;margin-bottom:10px;}
 .gs-hd{padding:9px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;}
 .gs-hd:hover{background:var(--surface2);}
@@ -633,7 +645,7 @@ button,input,select,textarea{font-family:inherit;}
 .gs-num.active{background:var(--teal-l);border-color:var(--teal-b);color:var(--teal);}
 .gs-step-title{font-size:12px;font-weight:500;margin-bottom:2px;}
 .gs-step-title.done{color:var(--text3);text-decoration:line-through;font-weight:400;}
-.gs-step-title.active{color:#085041;}
+.gs-step-title.active{color:#0F4D86;}
 .gs-step-title.todo{color:var(--text3);}
 .gs-step-desc{font-size:11px;color:var(--text2);line-height:1.5;}
 .gs-step-desc.todo{color:var(--text3);}
@@ -705,8 +717,8 @@ button,input,select,textarea{font-family:inherit;}
 .btn-teal.path-sec:hover{background:var(--accent-l);}
 .req-note{padding:10px 16px;display:flex;align-items:flex-start;gap:8px;font-size:14px;line-height:1.5;}
 .req-note.warn{background:var(--amber-l);border-top:1px solid var(--amber-b);color:var(--amber-d);}
-.req-note.info{background:var(--blue-l);border-top:1px solid var(--blue-b);color:#0C447C;}
-.req-note.ok{background:var(--accent-l);border-top:1px solid var(--accent-b);color:#085041;}
+.req-note.info{background:var(--blue-l);border-top:1px solid var(--blue-b);color:#0F4D86;}
+.req-note.ok{background:var(--accent-l);border-top:1px solid var(--accent-b);color:#0F4D86;}
 .req-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;margin-bottom:12px;}
 .req-tbl{width:100%;border-collapse:collapse;table-layout:fixed;}
 .req-tbl th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text2);background:var(--surface2);padding:7px 6px;text-align:right;}
@@ -832,7 +844,7 @@ tr.req-cant>td{opacity:.4;}
 .req-nc{background:var(--surface);border:1px solid var(--amber-b);border-radius:var(--r-lg);overflow:hidden;margin-bottom:12px;}
 .req-nc.done{border-color:var(--accent-b);}
 .req-nc-hd{background:var(--amber-l);padding:7px 16px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--amber-d);}
-.req-nc.done .req-nc-hd{background:var(--accent-l);color:#085041;}
+.req-nc.done .req-nc-hd{background:var(--accent-l);color:#0F4D86;}
 .req-nc-row{padding:10px 16px;display:flex;align-items:flex-start;gap:11px;border-top:1px solid var(--border);}
 .req-nc-row:first-of-type{border-top:none;}
 /* planned credits — the hatched half of every bar and column */
@@ -872,7 +884,7 @@ tr.req-cant>td{opacity:.4;}
 .req-empty{margin-top:9px;border:1px dashed var(--blue-b);background:#F5F9FE;
   border-radius:var(--r);padding:11px 13px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
 .req-empty.slim{padding:9px 12px;}
-.req-empty p{flex:1;min-width:200px;margin:0;font-size:14px;color:#0C447C;line-height:1.5;}
+.req-empty p{flex:1;min-width:200px;margin:0;font-size:14px;color:#0F4D86;line-height:1.5;}
 .req-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--blue-b);
   background:var(--surface);color:var(--blue);border-radius:var(--r);padding:6px 13px;
   font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;}
@@ -931,7 +943,7 @@ tr.req-cant>td{opacity:.4;}
 .ov-adv-hd{padding:6px 12px;background:var(--teal-l);border-bottom:1px solid var(--teal-b);display:flex;align-items:center;justify-content:space-between;}
 .ov-adv-lbl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--teal);}
 .ov-adv-body{padding:10px 12px;display:flex;align-items:center;gap:10px;}
-.ov-adv-av{width:32px;height:32px;border-radius:50%;background:var(--teal-l);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#085041;flex-shrink:0;}
+.ov-adv-av{width:32px;height:32px;border-radius:50%;background:var(--teal-l);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#0F4D86;flex-shrink:0;}
 .ov-adv-name{font-size:13px;font-weight:500;}
 .ov-adv-school{font-size:11px;color:var(--text2);}
 .ov-adv-btn{font-size:17px;font-weight:600;padding:7px 16px;border-radius:var(--r);background:var(--accent);color:#fff;border:none;cursor:pointer;font-family:inherit;white-space:nowrap;margin-left:auto;}
@@ -987,7 +999,7 @@ tr.req-cant>td{opacity:.4;}
 .settings-field-input{flex:1;padding:7px 0;}
 .save-status{font-size:13px;color:var(--green);}
 .btn-log{font-size:17px;font-weight:600;padding:6px 14px;border-radius:var(--r);background:var(--accent);color:#fff;border:none;cursor:pointer;transition:background .12s;white-space:nowrap;}
-.btn-log:hover{background:#085041;}
+.btn-log:hover{background:#0F4D86;}
 
 /* logo and title as on Paideia: Marcellus 25 px with a 16 px keyword after a middle dot */
 .nav-logo{font-family:'Marcellus','Times New Roman',serif;font-size:25px;font-weight:400;letter-spacing:.06em;gap:12px;}
@@ -1046,6 +1058,315 @@ tr.req-cant>td{opacity:.4;}
 .nav-tab{transition:transform .15s ease,color .15s ease;transform-origin:center bottom;}
 .nav-tab:hover:not(:disabled){transform:scale(1.08);color:var(--accent);}
 .nav-tab.active{transform:scale(1.08);color:var(--accent);}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   THE PAIDEIA BODY
+   ══════════════════════════════════════════════════════════════════════════
+   The header above was brought into line with the suite earlier: the Marcellus
+   wordmark, the menu on the right at 14 px, Paideia's side margins, Ergon's
+   page band. Everything below the header still spoke the dialect this app
+   inherited from the faculty one - 21 type sizes between 8 px and 52 px, a
+   commonest size of 13 px under a 17 px body rule, a teal accent left over
+   from before the blue, and six badge colours competing for the same eye.
+
+   This block is the token sheet, and it holds to four rules:
+     one ink      #111111, with #6B6B6B and #9A9A9A beneath it;
+     one accent   Telos blue #185FA5 - the colour this app has in the
+                  Paideia constellation - and nothing else carries meaning
+                  except the three states below;
+     square       no corner radius anywhere; a panel is a 1 px hairline ring,
+                  as in Arete and Ergon;
+     six sizes    46 / 30 / 20 / 15 / 14 / 12, and nothing under 12 px.
+
+   Body text is 15 px on 1.55, which is Ergon's and the portal's exactly, in
+   Inter + Noto Sans KR, which is Arete's and Ergon's. The portal is the only
+   part of the suite on DM Sans; the apps are on Inter, and this is an app.
+   ══════════════════════════════════════════════════════════════════════════ */
+:root{
+  /* one ink */
+  --text:#111111; --text2:#6B6B6B; --text3:#9A9A9A;
+  --bg:#FFFFFF; --surface:#FFFFFF; --surface2:#FAFAF8; --surface3:#F2F1ED;
+  --border:#E6E6E6; --border-em:#D8D8D8;
+  /* one accent */
+  --accent:#185FA5; --accent-l:#F2F6FB; --accent-m:#185FA5; --accent-b:#C8D9EC;
+  --blue:#185FA5;   --blue-l:#F2F6FB;   --blue-m:#185FA5;   --blue-b:#C8D9EC;
+  /* teal was the accent before the blue. It is the blue now, so the 145 rules
+     that still name it draw in one colour with everything else, and no rename
+     has to land before the page looks right. */
+  --teal:#185FA5;   --teal-l:#F2F6FB;   --teal-b:#C8D9EC;
+  /* three states, and no other hue */
+  --amber:#8A3A0A; --amber-l:#FDF6EC; --amber-b:#E6D9C4; --amber-d:#8A3A0A;
+  --green:#1F5C3D; --green-l:#F1F6F3; --green-b:#CFE0D6;
+  --red:#A32D2D;   --red-l:#FBF1F1;
+  --gray-l:#FAFAF8; --gray-m:#6B6B6B;
+  /* square */
+  --r:0; --r-lg:0;
+}
+body{font-family:Inter,'Noto Sans KR',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg);font-size:15px;line-height:1.55;word-break:keep-all;overflow-wrap:break-word;}
+
+/* a panel is a hairline ring with a quiet band at its foot; no tinted heads */
+.card{border:0;box-shadow:inset 0 0 0 1px var(--border);border-radius:0;margin-bottom:20px;}
+.card.accent-teal,.card.accent-blue{box-shadow:inset 0 0 0 1px var(--border);}
+.card-hd{padding:14px 18px 12px;}
+.card-hd.teal-bg,.card-hd.blue-bg{background:transparent;}
+.card-title{font-size:16px;font-weight:500;}
+.card-sub{font-size:14px;color:var(--text2);margin-top:3px;}
+.card-body{padding:16px 18px;}
+.card-foot{padding:11px 18px;background:var(--surface2);}
+
+/* a state is one square and one word, not a coloured pill */
+.bdg{border-radius:0;background:none;padding:0;font-size:12px;font-weight:500;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--text2);display:inline-flex;align-items:center;gap:7px;}
+.bdg::before{content:'';width:10px;height:10px;flex:none;background:currentColor;}
+.bdg-teal,.bdg-blue{color:var(--accent);}
+.bdg-amber{color:var(--amber);}
+.bdg-green{color:var(--green);}
+.bdg-red{color:var(--red);}
+.bdg-gray{color:var(--text3);}
+
+/* nothing under 12 px: the smallest rules in the sheet are lifted here rather
+   than hunted one by one, so a dense row grows a little instead of shrinking */
+.fl,.tz-pill,.agenda-lbl,.ov-adv-lbl,.ov-adv-section-lbl{font-size:12px;letter-spacing:.04em;}
+
+/* buttons: square, and the filled one is the app's blue */
+.btn-primary,.btn-teal,.btn-sm-teal,.btn-log{border-radius:0;}
+.btn-primary:hover,.btn-teal:hover,.btn-sm-teal:hover,.btn-log:hover{background:#0F4D86;}
+.fi,.fsel{border-radius:0;background:var(--surface);}
+
+/* ── HOME ─────────────────────────────────────────────────────────────────
+   The three stat boxes become one hairline strip, so the figures read in a
+   single glance; "Getting started" becomes a plain section with what is still
+   to do first and what is finished under it, each marked by Arete's 14 px
+   square; and the advisor cards become a list of the people a student can
+   actually meet, which is what that block was for.
+   ────────────────────────────────────────────────────────────────────────── */
+#page-overview .lbl{font-size:12px;letter-spacing:.04em;color:var(--text2);}
+
+#page-overview .fig{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);
+  box-shadow:0 0 0 1px var(--border);margin:26px 0 30px;}
+#page-overview .fig>div{background:var(--surface);padding:16px 18px;}
+#page-overview .fig b{display:block;font-size:30px;font-weight:300;letter-spacing:-.02em;line-height:1.05;
+  font-variant-numeric:tabular-nums;}
+#page-overview .fig b.w{color:var(--amber);}
+#page-overview .fig b.q{color:var(--text3);}
+#page-overview .fig span{display:block;margin-top:6px;font-size:12px;letter-spacing:.04em;color:var(--text2);}
+@media (max-width:700px){#page-overview .fig{grid-template-columns:1fr;}}
+
+/* a section head: a rule in the ink, the title at 20 px, a 12 px label right */
+#page-overview .sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  padding-bottom:8px;border-bottom:1px solid var(--text);margin:34px 0 2px;}
+#page-overview .sh:first-of-type{margin-top:0;}
+#page-overview .sh h2{margin:0;font-size:20px;font-weight:500;letter-spacing:-.01em;}
+
+/* what to do next */
+#page-overview .att{display:flex;align-items:flex-start;gap:14px;padding:15px 2px;border-bottom:1px solid #EEEEEE;}
+#page-overview .att:last-of-type{border-bottom:0;}
+#page-overview .att .mk{width:14px;height:14px;flex:none;margin-top:4px;}
+#page-overview .att .mk.next{background:var(--accent);}
+#page-overview .att .mk.todo{box-shadow:inset 0 0 0 1.5px var(--accent);}
+#page-overview .att .mk.done{box-shadow:inset 0 0 0 1px var(--border);position:relative;}
+#page-overview .att .mk.done::after{content:'';position:absolute;left:3px;top:4.5px;width:7px;height:3.5px;
+  border-left:1.5px solid var(--text3);border-bottom:1.5px solid var(--text3);transform:rotate(-45deg);}
+#page-overview .att .t{font-size:15px;font-weight:500;}
+#page-overview .att .t.done{color:var(--text3);font-weight:400;}
+#page-overview .att .s{margin-top:3px;font-size:14px;color:var(--text2);line-height:1.5;}
+#page-overview .att .st{margin-left:auto;flex:none;font-size:12px;color:var(--text3);letter-spacing:.04em;padding-top:4px;}
+
+/* actions: one filled button per screen, every other action is text with an arrow */
+#page-overview .btn-fill{font:inherit;font-size:15px;font-weight:500;padding:9px 18px;border:0;
+  background:var(--accent);color:#fff;cursor:pointer;}
+#page-overview .btn-fill:hover{background:#0F4D86;}
+#page-overview .lnk{font:inherit;font-size:14px;color:var(--accent);background:none;border:0;padding:4px 0;
+  cursor:pointer;white-space:nowrap;text-align:left;}
+#page-overview .lnk:hover{text-decoration:underline;}
+#page-overview .go{margin-left:auto;flex:none;}
+
+/* settled · in hand · needs you · past */
+#page-overview .state{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--text2);
+  display:inline-flex;align-items:center;gap:7px;}
+#page-overview .state i{width:10px;height:10px;flex:none;}
+#page-overview .state.ok i{background:var(--green);}
+#page-overview .state.open i{background:var(--accent);}
+#page-overview .state.need i{background:var(--amber);}
+#page-overview .state.need{color:var(--amber);}
+#page-overview .state.past i{background:var(--text3);}
+
+/* credits */
+#page-overview .count{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+#page-overview .count b{font-size:34px;font-weight:300;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+#page-overview .count span{font-size:14px;color:var(--text2);}
+#page-overview .pbar{height:6px;background:#EEEEEE;display:flex;margin-bottom:12px;}
+#page-overview .pbar>i{height:100%;background:var(--accent);}
+#page-overview .pbar>u{height:100%;background:repeating-linear-gradient(135deg,#C8D9EC 0 4px,transparent 4px 8px);}
+#page-overview .key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:12px;color:var(--text2);}
+#page-overview .key span{display:inline-flex;align-items:center;gap:7px;}
+#page-overview .key i{width:12px;height:12px;flex:none;background:var(--accent);}
+#page-overview .key i.p{background:repeating-linear-gradient(135deg,#C8D9EC 0 4px,transparent 4px 8px);
+  box-shadow:inset 0 0 0 1px var(--border);}
+#page-overview .key i.o{background:#EEEEEE;}
+
+/* the two times of a meeting: a labelled pair, not two 9 px pills */
+#page-overview .when{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 16px;font-size:15px;}
+#page-overview .when dt{font-size:12px;letter-spacing:.06em;color:var(--text2);padding-top:3px;white-space:nowrap;}
+#page-overview .when dd{margin:0;font-variant-numeric:tabular-nums;}
+#page-overview .quote{padding:0 0 0 14px;border-left:2px solid var(--border);margin:0;font-size:15px;
+  color:#444444;line-height:1.55;}
+#page-overview .quote .lbl{display:block;margin-bottom:5px;}
+
+/* panel on Home */
+#page-overview .panel{box-shadow:inset 0 0 0 1px var(--border);margin:16px 0 20px;}
+#page-overview .panel .ph{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  padding:14px 18px 12px;border-bottom:1px solid var(--border);}
+#page-overview .panel .ph h3{margin:0;font-size:16px;font-weight:500;}
+#page-overview .panel .ph .sub{margin-top:3px;font-size:14px;color:var(--text2);}
+#page-overview .panel .pb{padding:16px 18px;}
+#page-overview .panel .pf{padding:11px 18px;background:var(--surface2);border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+
+/* who you can meet · meetings you have had */
+#page-overview .who{display:flex;align-items:center;gap:13px;padding:15px 2px;border-bottom:1px solid #EEEEEE;}
+#page-overview .who:last-of-type{border-bottom:0;}
+#page-overview .who .av{width:38px;height:38px;flex:none;background:var(--accent-l);color:var(--accent);
+  font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;}
+#page-overview .who .n{font-size:15px;font-weight:500;}
+#page-overview .who .r{font-size:13px;color:var(--text2);}
+#page-overview .past{display:flex;align-items:center;gap:16px;padding:13px 2px;border-bottom:1px solid #EEEEEE;}
+#page-overview .past:last-of-type{border-bottom:0;}
+#page-overview .past .d{flex:none;width:58px;font-size:13px;color:var(--text2);font-variant-numeric:tabular-nums;}
+#page-overview .past .n{font-size:15px;}
+#page-overview .past .m{font-size:13px;color:var(--text2);}
+@media (max-width:560px){
+  #page-overview .who,#page-overview .past{flex-wrap:wrap;}
+  #page-overview .att .go,#page-overview .who .lnk,#page-overview .past .lnk{margin-left:0;}
+}
+
+/* the advisor profile, opened from a row rather than from inside a card */
+#page-overview .who-wrap{border-bottom:1px solid #EEEEEE;}
+#page-overview .who-wrap:last-of-type{border-bottom:0;}
+#page-overview .who-wrap .who{border-bottom:0;}
+#page-overview .who-wrap.open .fp-strip .cv{transform:rotate(90deg);}
+#page-overview .fp-strip{border-top:0;background:none;padding:0 0 14px 51px;font-size:14px;}
+#page-overview .fp-strip:hover{background:none;}
+#page-overview .fp-strip>span:nth-child(2){text-decoration:underline;}
+#page-overview .fp-body{border-top:0;box-shadow:inset 0 0 0 1px var(--border);margin:0 0 16px;}
+#page-overview .fp-chip{border-radius:0;background:var(--surface2);}
+#page-overview .fp-k{font-size:12px;color:var(--text2);}
+#page-overview .fsel{font-size:14px;max-width:260px;}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   THE OTHER FOUR PAGES
+   ══════════════════════════════════════════════════════════════════════════
+   Requirements, Meetings, Messages and Profile, brought to the same body as
+   Home. What each page says is unchanged; how it is drawn now follows the
+   suite - square panels on a hairline ring, one accent, no tinted heads, and
+   nothing in the page set under 12 px.
+
+   These pages carry a table, a week grid and a long form, which are the right
+   shapes for what they hold. So this is a restyle, not a rebuild: the markup
+   each renderer produces stays as it is, and the rules below change how it
+   looks. The one structural change is the band, which every page now opens
+   with, as About and Settings already did.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* nothing under 12 px. These are the sheet's micro-labels, initials and
+   table heads, which had drifted down to 9-11 px while the body said 17. */
+.fl,.step-dot,.ic-hd,.ro-badge,.ir-l,.sc-num,.sc-theory,.sc-badge,
+.chip-facet,.chip-kept,.adv-lbl,.adv-av,.slot-day,.week-lbl,.slot-day-hd,
+.slot-cell-tz,.spop-tz-line,.tz-pill,.slot-cell-time,.s-picked span,
+.spop-hint,.spop-range,.req-sel-rm,.prof-strip-av,.fav,.of-hd,.of-av,
+.hist-date-mon,.hist-pane-hd,.refl-hd-title,.refl-hd-sub,.field-lbl,
+.btn-edit-sm,.slog-lbl,.btn-edit-slog,.req-tbl th,.req-thread-hd,
+.req-note-av,.req-note-tag,.req-note-ci,.req-inmsg-h,.stu-menu i,
+.req-nc-hd,.fp-k,.settings-section-divider{font-size:12px;}
+
+/* square, everywhere the radius was written in pixels rather than in --r */
+.ro-badge,.sc-badge,.tz-pill,.req-sel-item,.req-note-tag,.req-note-ci,
+.fp-chip,.chip,.topic-chip,.slot-day,.req-bar,.req-bar>span,.req-bar>em,
+.prog-track,.prog-fill,.adv-card,.of-card,.hist-card,.req-wrap,.req-hero,
+.path-list,.path-add,.btn-edit-sm,.btn-edit-slog,.adv-req-btn,
+.slot-cell,.spop,.hist-pane,.refl-box,.agenda-box{border-radius:0;}
+
+/* a panel is a hairline ring */
+.req-hero,.req-wrap,.adv-card,.of-card,.path-list,.hist-pane,
+.prof-strip,.req-thread{border:0;box-shadow:inset 0 0 0 1px var(--border);}
+.adv-card.primary-card{box-shadow:inset 0 0 0 1px var(--accent);}
+
+/* ── Requirements ── */
+/* the hero stops being a card: a figure, a bar and a line, under the band */
+.req-hero{box-shadow:none;margin-bottom:22px;}
+.req-hero-body{padding:0;}
+.req-hero-top{padding-bottom:8px;border-bottom:1px solid var(--text);margin-bottom:14px;}
+.req-hero-ttl{font-size:20px;font-weight:500;letter-spacing:-.01em;}
+.req-intro{font-size:14px;color:var(--text2);line-height:1.55;margin-bottom:16px;max-width:72ch;}
+.req-cred-num{font-size:34px;font-weight:300;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+.req-cred-den{font-size:14px;color:var(--text2);}
+.req-cred-rest{font-size:14px;color:var(--text2);}
+.req-bar{height:6px;background:#EEEEEE;}
+.req-bar>span{background:var(--accent);}
+.req-note{margin-top:14px;padding:12px 14px;box-shadow:inset 0 0 0 1px var(--border);}
+.req-note.warn{background:var(--amber-l);border-top:0;color:var(--amber);}
+.req-note.ok,.req-note.info{background:var(--accent-l);border-top:0;color:#0F4D86;}
+
+/* the table: hairlines, a head in the ink, figures that line up */
+.req-wrap{box-shadow:none;}
+.req-tbl th{background:none;color:var(--text2);font-weight:500;letter-spacing:.04em;
+  padding:0 7px 8px;border-bottom:1px solid var(--text);}
+.req-tbl td{border-top:1px solid #EEEEEE;font-size:15px;font-variant-numeric:tabular-nums;}
+.req-cat td{background:var(--surface2);font-weight:500;font-size:14px;border-top:1px solid var(--border);}
+.req-cat.miss td{background:var(--surface2);color:var(--text);border-top-color:var(--border);}
+/* a category short of its plan is said once, in the figure that is short,
+   not by colouring the whole row: on a first-year's checklist every row is
+   short, and a page in which everything is amber says nothing. */
+.req-cat .req-num.short,.req-tot .req-num.short{color:var(--amber);}
+.req-tot td{border-top:1px solid var(--text);font-weight:500;}
+.req-box{border-radius:0;border:1.5px solid var(--border-em);}
+.req-foot{font-size:12px;color:var(--text2);line-height:1.55;padding-top:14px;}
+
+/* ── Meetings ── */
+/* the advisor cards: a hairline ring, one filled button on the first card */
+.adv-lbl{letter-spacing:.04em;color:var(--text2);font-weight:500;}
+.adv-name{font-size:16px;font-weight:500;}
+.adv-email,.adv-school{font-size:13px;color:var(--text2);}
+.adv-av{border-radius:0;background:var(--accent-l) !important;color:var(--accent) !important;}
+.adv-req-btn{font-size:14px;font-weight:500;}
+/* the week grid stays dense - it is a grid of times - but its labels come up */
+.slot-cell{box-shadow:inset 0 0 0 1px var(--border);border:0;}
+.slot-cell.on{box-shadow:inset 0 0 0 1px var(--accent);}
+.tz-pill{letter-spacing:.04em;background:none;color:var(--text2);padding:0;font-weight:500;}
+.hist-date-badge{border-radius:0;}
+.hist-card{box-shadow:inset 0 0 0 1px var(--border);border:0;}
+
+/* ── Messages ── */
+.req-note-av{border-radius:0;}
+.req-thread-hd{letter-spacing:.04em;color:var(--text2);font-weight:500;}
+.req-note-tag,.req-note-ci{letter-spacing:.04em;}
+
+/* ── Profile ── */
+.prog-track{height:6px;background:#EEEEEE;}
+.prog-fill{background:var(--accent);}
+.prog-lbl{font-size:12px;letter-spacing:.04em;color:var(--text2);}
+.prog-pct{font-size:20px;font-weight:300;font-variant-numeric:tabular-nums;}
+.step-dot{border-radius:0;}
+.ir-l{letter-spacing:.04em;color:var(--text2);font-weight:500;}
+.ir-v{font-size:15px;}
+.ic-hd{letter-spacing:.04em;color:var(--text2);font-weight:500;}
+
+/* the band every page now opens with: it is the page's own title, so it takes
+   the page's full width inside the margins, as on Ergon */
+.pg-band{margin:0 0 32px;}
+.pg-band p{font-size:16px;}
+
+/* the last four corners in the sheet */
+.dur-chip,.req-note-anch,.slot-popover,.spop-bar{border-radius:0;}
+
+/* on a phone the checklist's seven columns do not fit in 375 px, and a fixed
+   table squeezed the Requirement column until its heading read one letter per
+   line. The figures are a table and stay one: it scrolls sideways instead. */
+@media (max-width:760px){
+  .req-wrap{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;}
+  .req-tbl{min-width:600px;}
+}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap">
 </head>
@@ -1056,7 +1377,7 @@ tr.req-cant>td{opacity:.4;}
   <div class="nav-logo" role="link" tabindex="0" title="Home" onclick="goPage('overview')" onkeydown="if(event.key==='Enter')goPage('overview')"><svg class="app-logo" viewBox="0 0 76 76" aria-hidden="true"><rect width="76" height="76" rx="18" fill="#185FA5"/><polyline points="48,26 37,38 29,47 22,57" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" fill="none"/><g fill="#fff"><circle cx="37" cy="38" r="3"/><circle cx="29" cy="47" r="3"/><circle cx="22" cy="57" r="3"/><path d="M48 12 L51.5 22.5 L62 26 L51.5 29.5 L48 40 L44.5 29.5 L34 26 L44.5 22.5 Z"/></g></svg>Telos</div>
   <div class="nav-tabs">
     <button class="nav-tab active" data-page="overview">Home</button>
-    <button class="nav-tab" data-page="profile">My Profile</button>
+    <button class="nav-tab" data-page="profile">Profile</button>
     <button class="nav-tab" data-page="requirements">Requirements</button>
     <button class="nav-tab" data-page="messages">Messages<span class="nav-dot" id="msg-dot"></span></button>
     <button class="nav-tab" data-page="meetings">Meetings</button>
@@ -1077,11 +1398,6 @@ tr.req-cant>td{opacity:.4;}
       </button>
       <div class="nav-dropdown" id="nav-dropdown">
         <div class="dd-info"><div id="dd-name">—</div><div id="dd-role"></div><div id="dd-email">—</div></div>
-        <button class="nav-dropdown-item" onclick="showChangePwModal();closeUserMenu()">
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;"><rect x="2" y="9" width="12" height="5" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M5 9V6a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-          Change password
-        </button>
-        <div class="nav-dropdown-divider"></div>
         <button class="nav-dropdown-item danger" onclick="handleSignOut()">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;"><path d="M6 2H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3M11 11l3-3-3-3M14 8H6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           Sign out
@@ -1091,63 +1407,17 @@ tr.req-cant>td{opacity:.4;}
   </div>
 </nav>
 
-<!-- LOGIN WALL -->
-<div id="login-wall">
-  <div class="login-card">
-    <div class="login-card-top">
-      <div class="login-brand">Telos <span style="color:var(--text2);font-weight:400;">for Students</span></div>
-      <div class="login-title">Sign in</div>
-      <div class="login-sub">Use your Taejae student email</div>
-    </div>
-    <div class="login-card-body">
-      <div class="fg">
-        <label class="fl">Email</label>
-        <input id="wall-email" class="fi" type="email" placeholder="your@taejae.ac.kr"
-          onfocus="this.style.borderColor='var(--accent-m)'" onblur="this.style.borderColor=''"
-          onkeydown="if(event.key==='Enter')document.getElementById('wall-password').focus()">
-      </div>
-      <div class="fg">
-        <label class="fl">Password</label>
-        <input id="wall-password" class="fi" type="password" placeholder="••••••••"
-          onfocus="this.style.borderColor='var(--accent-m)'" onblur="this.style.borderColor=''"
-          onkeydown="if(event.key==='Enter')handleWallLogin()">
-      </div>
-      <div class="login-err" id="wall-error"></div>
-      <button class="btn-primary" id="wall-submit" onclick="handleWallLogin()">Sign in</button>
+<!-- SIGN-IN: Google with a Taejae account (Firebase Auth, project telos-494207); shown until a sign-in is restored or made -->
+<div class="wall" id="login-wall">
+  <div class="wcard">
+    <div class="wh"><span class="brand"><svg width="34" height="34" viewBox="0 0 76 76" aria-hidden="true" style="flex:none;display:block"><rect width="76" height="76" rx="18" fill="#185FA5"/><polyline points="48,26 37,38 29,47 22,57" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" fill="none"/><g fill="#fff"><circle cx="37" cy="38" r="3"/><circle cx="29" cy="47" r="3"/><circle cx="22" cy="57" r="3"/><path d="M48 12 L51.5 22.5 L62 26 L51.5 29.5 L48 40 L44.5 29.5 L34 26 L44.5 22.5 Z"/></g></svg>Telos <span class="kw">for Students</span></span><h2>Sign in</h2><p id="wall-sub">Checking your sign-in…</p></div>
+    <div class="wform">
+      <button type="button" class="gbtn" id="wall-google" onclick="handleGoogleSignIn()" hidden><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Sign in with Google</span></button>
+      <p class="hint">Use your @taejae.ac.kr account.</p>
+      <div class="err" id="wall-error" role="alert"></div>
     </div>
   </div>
 </div>
-
-<!-- PASSWORD CHANGE WALL -->
-<div id="pw-change-wall" style="display:none;position:fixed;inset:0;background:var(--bg);z-index:300;align-items:center;justify-content:center;flex-direction:column;">
-  <div class="login-card">
-    <div class="login-card-top">
-      <div class="login-brand">Telos <span style="color:var(--text2);font-weight:400;">for Students</span></div>
-      <div class="login-title" id="pw-wall-title">Set your password</div>
-      <div class="login-sub" id="pw-wall-desc">This is your first sign-in. Please set a new password.</div>
-    </div>
-    <div class="login-card-body">
-      <div class="fg">
-        <label class="fl">New password</label>
-        <input id="pw-new" class="fi" type="password" placeholder="At least 8 characters"
-          onkeydown="if(event.key==='Enter')document.getElementById('pw-confirm').focus()">
-      </div>
-      <div class="fg">
-        <label class="fl">Confirm password</label>
-        <input id="pw-confirm" class="fi" type="password" placeholder="Re-enter new password"
-          onkeydown="if(event.key==='Enter')handlePasswordChange()">
-      </div>
-      <div class="login-err" id="pw-error"></div>
-      <button class="btn-primary" id="pw-submit" onclick="handlePasswordChange()">Set password & continue</button>
-    </div>
-  </div>
-</div>
-
-<div id="setup-banner" style="display:none;">
-  <strong>Setup required:</strong> Configure Supabase credentials in the source.
-  <button onclick="this.parentElement.style.display='none'" style="margin-left:auto;border:none;background:none;cursor:pointer;font-size:17px;color:var(--amber-d);">×</button>
-</div>
-
 <div class="main">
   <div class="page active" id="page-overview"></div>
   <div class="page" id="page-profile"></div>
@@ -1162,8 +1432,6 @@ tr.req-cant>td{opacity:.4;}
 
 <script>
 // ── CONSTANTS ──
-const SUPABASE_URL = 'https://ecktuualyuvctixlkjve.supabase.co';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVja3R1dWFseXV2Y3RpeGxranZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUxOTczOTgsImV4cCI6MjA5MDc3MzM5OH0.EauKNa2US2VQ4dTdCzx0DBZXlw4OR-CQnlMRuulYfB8';
 
 const TBL_STUDENTS  = 'students';
 const TBL_LOG       = 'advising_log';
@@ -1276,7 +1544,6 @@ const TZ_LIST = [
 ];
 
 // ── STATE ──
-let supabaseUser  = null;
 let studentData   = null;
 let scheduledMeetings = [];  // status='scheduled' 전체
 let allMeetings   = [];      // 히스토리용
@@ -1368,280 +1635,623 @@ function toggleHelpHero(){
   renderHelp();
 }
   
-// ── SUPABASE HELPERS ──
-function sbHeaders(extra={}){
-  if (!supabaseUser?.access_token) throw new Error('Not authenticated');
-  return {
-    'apikey': SUPABASE_KEY,
-    'Authorization': `Bearer ${supabaseUser.access_token}`,
-    'Content-Type': 'application/json',
-    'Prefer': 'return=representation',
-    ...extra
-  };
-}
-  
-// An access token lasts about an hour and a student leaves this tab open all
-// day. restoreSession refreshes at load and nothing refreshes after that, so
-// the token dies on screen: reads showed the sign-in wall, writes threw the
-// raw status at whoever clicked. Every request now refreshes first if the
-// token is nearly out, and every request answers a 401 the same way.
-let sbRefreshing = null;
-async function sbFresh(){
-  const u = supabaseUser;
-  if(!u?.access_token) return false;
-  const soon = !u.expires_at || (u.expires_at*1000 - Date.now() < 60000);
-  if(!soon) return true;
-  if(!u.refresh_token) return false;
-  // One refresh shared by whatever fired at once - the refresh token rotates,
-  // so two requests racing to spend it would invalidate each other.
-  if(!sbRefreshing){
-    sbRefreshing = (async () => {
-      try{
-        const r = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`,{
-          method:'POST', headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},
-          body:JSON.stringify({refresh_token:u.refresh_token})});
-        if(!r.ok) throw new Error('refresh failed');
-        supabaseUser = await r.json();
-        saveAuthSession();
-        return true;
-      }catch(e){ console.warn('token refresh failed:', e.message); return false; }
-      finally{ sbRefreshing = null; }
-    })();
+// What this page reads, for the data layer below. A student sees only their own rows, so every
+// table and view is fetched whole and answered here (GW_WHOLE).
+const GW_WHOLE = ['students', 'student_meeting', 'faculty_profiles', 'advising_topics', 'student_log',
+  'student_requirement_status', 'student_requirement_summary', 'student_requirement_category',
+  'student_requirement_courses', 'courses', 'student_requirement_notes', 'student_category_confirmations',
+  'course_lineage', 'student_self_designed_courses', 'student_pathways', 'v_student_taught_courses',
+  'faculty_availability', 'v_course_instructor', 'course_programs'];
+// GW_LIVE: what advisors change - kept 30 s, read again when the tab comes back
+const GW_LIVE = ['student_meeting', 'faculty_availability', 'student_requirement_notes',
+  'student_category_confirmations', 'student_requirement_status', 'student_requirement_summary',
+  'student_requirement_category', 'students'];
+// GW_VIEWS: computed by the gateway from other tables, so any write may change them
+const GW_VIEWS = ['student_requirement_status', 'student_requirement_summary', 'student_requirement_category',
+  'v_student_taught_courses', 'v_course_instructor', 'course_programs'];
+// One round trip at sign-in: who you are, plus everything loadData reads
+const GW_PREFETCH = ['students', 'student_meeting', 'faculty_profiles', 'advising_topics', 'student_log',
+  'student_requirement_status', 'student_requirement_summary', 'student_requirement_category',
+  'student_requirement_courses', 'courses', 'student_requirement_notes', 'student_category_confirmations',
+  'course_lineage', 'student_self_designed_courses', 'student_pathways', 'v_student_taught_courses',
+  'faculty_availability', 'v_course_instructor'];
+
+// ── SIGN-IN AND DATA: Google (Firebase Auth) + the Paideia Gateway ──
+//
+// Telos moved off Supabase in December 2026, as Ergon and Arete had. Who you are
+// is a Google sign-in with a @taejae.ac.kr account (Firebase Auth, project
+// telos-494207); every read and write goes to the Paideia Gateway (one Apps
+// Script for the suite), which checks that sign-in on each request and applies
+// the access rules the Supabase policies used to. No database key sits in this
+// page. Firebase keeps the sign-in in this browser, so the other suite apps on
+// paideia.web.app open signed in, and signing out of one signs out of all of
+// them; 8 hours without use in any suite tab signs you out.
+//
+// The page code still calls sbGet / sbInsert / sbUpdate / ... with the
+// PostgREST arguments it always used. A round trip to Apps Script costs 2-4 s,
+// so reading one thing after another is what would make the page slow. Instead:
+//   · a table is fetched whole, once (only the rows this person may see - the
+//     gateway applies the rules), and sbGet answers from it here with a copy of
+//     the gateway's own query engine (GW_WHOLE). The few that are only ever
+//     read one student at a time are asked for as they are (GW_WHOLE leaves
+//     them out) and the answer is kept the same way;
+//   · reads started together go to the gateway as one 'batch' (up to 30 per
+//     round trip), so sign-in fetches everything the first screen needs at once;
+//   · a write drops the held copy of its table and of every view (GW_VIEWS), so
+//     the next read fetches them again;
+//   · what the other side changes - a meeting request, a note, the plan - is
+//     kept 30 s rather than 5 min (GW_LIVE), and is read again when the tab comes
+//     back into view and every 3 minutes while it is on screen (telosRefreshLive).
+const FIREBASE_CONFIG = { apiKey: 'AIzaSyASF5XZK-0s6Qg0nJQPrfJgDBrJhN0gDh0', authDomain: 'telos-494207.firebaseapp.com', projectId: 'telos-494207', appId: '1:290444850759:web:912b6f2d51bafd5cd6e362', messagingSenderId: '290444850759' };
+const ALLOWED_DOMAIN = 'taejae.ac.kr';
+// Paideia Gateway (C:\paideia\gateway): the same deployment Ergon and Arete use
+const GATEWAY_URL = 'https://script.google.com/macros/s/AKfycbx63GSj_76dQUEvw1b9iW1lOpw2vW4X1yZvm_aGnxrz2bUSYC2C8lp1W3K19PT7b6u1/exec';
+const FB_VER = '10.14.1';
+let fbMod = null, fbAuth = null, fbUser = null, fbReady = null;
+// Who is signed in, as the gateway sees it: { email, name, faculty, chair, student, studentId, owner }
+let authUser = null;
+
+/* The Paideia Gateway's query engine (copy of Telos/lib/telos-query.js, "export" removed), so a read
+   answered here from a held table gives exactly what the gateway would have. Copied 2026-12-05; when
+   that file changes, copy it again. */
+const TELOS_QUERY = (function () {
+// ============================================================================
+// telos-query.js — the subset of PostgREST query syntax Telos actually uses,
+// evaluated over plain arrays of rows.
+//
+// The two apps call sbGet(table, 'student_id=eq.42&order=meeting_date.asc')
+// in ~140 places. Rather than rewrite every call site, the Drive data layer
+// keeps that call shape and answers it in memory with this module.
+//
+// Supported (inventory taken 2026-11-26 from both apps):
+//   filters   col=eq.v  col=neq.v  col=in.(a,"b",c)  col=ilike.pat*
+//             col=is.null  col=not.is.null  col=cs.{a,b}  gt/gte/lt/lte
+//   modifiers select=a,b,c   order=a.asc,b.desc   limit=n   offset=n
+// Not supported on purpose: embedded selects, or=/and= trees. Neither is used;
+// parseQuery throws on them so a future call site fails loudly, not silently.
+//
+// Pure module: no DOM, no network. Tested by telos-query.test.mjs under Node.
+// ============================================================================
+
+const MODIFIERS = new Set(['select', 'order', 'limit', 'offset', 'on_conflict']);
+
+/** Split a PostgREST list body `a,"b,c",d` respecting double quotes. */
+function splitList(body) {
+  const out = [];
+  let cur = '', quoted = false;
+  for (let i = 0; i < body.length; i++) {
+    const ch = body[i];
+    if (ch === '"') { quoted = !quoted; continue; }
+    if (ch === ',' && !quoted) { out.push(cur); cur = ''; continue; }
+    cur += ch;
   }
-  return sbRefreshing;
+  if (cur !== '' || body.endsWith(',')) out.push(cur);
+  return out.map(s => s.trim());
 }
+
+function decode(s) {
+  try { return decodeURIComponent(s.replace(/\+/g, '%20')); } catch { return s; }
+}
+
+/** Parse 'a=eq.1&order=x.desc' into { filters, select, order, limit, offset }. */
+function parseQuery(params = '') {
+  const q = { filters: [], select: null, order: [], limit: null, offset: 0, onConflict: null };
+  const raw = String(params).replace(/^\?/, '');
+  if (!raw) return q;
+  for (const part of raw.split('&')) {
+    if (!part) continue;
+    const eq = part.indexOf('=');
+    if (eq < 0) throw new Error(`telos-query: malformed parameter "${part}"`);
+    const key = decode(part.slice(0, eq));
+    const val = decode(part.slice(eq + 1));
+    if (key === 'or' || key === 'and') throw new Error('telos-query: or/and trees are not supported');
+    if (MODIFIERS.has(key)) {
+      if (key === 'select') {
+        if (val.includes('(')) throw new Error('telos-query: embedded selects are not supported');
+        q.select = val === '*' ? null : val.split(',').map(s => s.trim()).filter(Boolean);
+      } else if (key === 'order') {
+        q.order = val.split(',').filter(Boolean).map(term => {
+          const [col, ...mods] = term.split('.');
+          return {
+            col,
+            desc: mods.includes('desc'),
+            nullsFirst: mods.includes('nullsfirst') ? true : mods.includes('nullslast') ? false : null,
+          };
+        });
+      } else if (key === 'limit') q.limit = Number(val);
+      else if (key === 'offset') q.offset = Number(val);
+      else if (key === 'on_conflict') q.onConflict = val.split(',').map(s => s.trim());
+      continue;
+    }
+    let negate = false, rest = val;
+    if (rest.startsWith('not.')) { negate = true; rest = rest.slice(4); }
+    const dot = rest.indexOf('.');
+    if (dot < 0) throw new Error(`telos-query: no operator in "${part}"`);
+    const op = rest.slice(0, dot);
+    let arg = rest.slice(dot + 1);
+    let value;
+    switch (op) {
+      case 'eq': case 'neq': case 'gt': case 'gte': case 'lt': case 'lte':
+      case 'like': case 'ilike':
+        value = arg; break;
+      case 'is':
+        value = arg === 'null' ? null : arg === 'true' ? true : arg === 'false' ? false : arg; break;
+      case 'in':
+        if (!arg.startsWith('(') || !arg.endsWith(')')) throw new Error(`telos-query: bad in() list "${arg}"`);
+        value = splitList(arg.slice(1, -1)); break;
+      case 'cs': case 'cd': case 'ov':
+        if (arg.startsWith('[')) value = JSON.parse(arg).map(String);
+        else if (arg.startsWith('{') && arg.endsWith('}')) value = splitList(arg.slice(1, -1));
+        else throw new Error(`telos-query: bad array literal "${arg}"`);
+        break;
+      default:
+        throw new Error(`telos-query: operator "${op}" is not supported`);
+    }
+    q.filters.push({ col: key, op, value, negate });
+  }
+  return q;
+}
+
+/** Compare a stored value with a query string the way Postgres would for our column types. */
+function cmpScalar(stored, text) {
+  if (stored === null || stored === undefined) return null;
+  if (typeof stored === 'number') return stored - Number(text);
+  if (typeof stored === 'boolean') return (stored === (text === 'true')) ? 0 : 1;
+  const s = String(stored);
+  return s < text ? -1 : s > text ? 1 : 0;
+}
+
+function likeToRegex(pattern, insensitive) {
+  const esc = pattern.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/[*%]/g, '.*').replace(/_/g, '.');
+  return new RegExp(`^${esc}$`, insensitive ? 'is' : 's');
+}
+
+function asArray(v) {
+  if (Array.isArray(v)) return v.map(String);
+  if (v === null || v === undefined) return [];
+  return [String(v)];
+}
+
+function testFilter(row, f) {
+  const v = row[f.col];
+  let ok;
+  switch (f.op) {
+    case 'eq':  ok = cmpScalar(v, f.value) === 0; break;
+    case 'neq': ok = v !== null && v !== undefined && cmpScalar(v, f.value) !== 0; break;
+    case 'gt':  { const c = cmpScalar(v, f.value); ok = c !== null && c > 0; break; }
+    case 'gte': { const c = cmpScalar(v, f.value); ok = c !== null && c >= 0; break; }
+    case 'lt':  { const c = cmpScalar(v, f.value); ok = c !== null && c < 0; break; }
+    case 'lte': { const c = cmpScalar(v, f.value); ok = c !== null && c <= 0; break; }
+    case 'like':  ok = v != null && likeToRegex(f.value, false).test(String(v)); break;
+    case 'ilike': ok = v != null && likeToRegex(f.value, true).test(String(v)); break;
+    case 'is':  ok = f.value === null ? (v === null || v === undefined) : v === f.value; break;
+    case 'in':  ok = v !== null && v !== undefined && f.value.some(x => cmpScalar(v, x) === 0); break;
+    case 'cs':  { const have = asArray(v); ok = f.value.every(x => have.includes(x)); break; }
+    case 'cd':  { const have = asArray(v); ok = have.every(x => f.value.includes(x)); break; }
+    case 'ov':  { const have = asArray(v); ok = have.some(x => f.value.includes(x)); break; }
+    default: ok = false;
+  }
+  return f.negate ? !ok : ok;
+}
+
+/** Rows matching every filter. */
+function filterRows(rows, filters) {
+  if (!filters.length) return rows.slice();
+  return rows.filter(r => filters.every(f => testFilter(r, f)));
+}
+
+function orderRows(rows, order) {
+  if (!order.length) return rows;
+  return rows.slice().sort((a, b) => {
+    for (const o of order) {
+      const x = a[o.col], y = b[o.col];
+      const xn = x === null || x === undefined, yn = y === null || y === undefined;
+      if (xn || yn) {
+        if (xn && yn) continue;
+        // Postgres default: NULLS LAST for ASC, NULLS FIRST for DESC.
+        const nullsFirst = o.nullsFirst ?? o.desc;
+        return (xn ? -1 : 1) * (nullsFirst ? 1 : -1);
+      }
+      let c = typeof x === 'number' && typeof y === 'number' ? x - y : String(x) < String(y) ? -1 : String(x) > String(y) ? 1 : 0;
+      if (c !== 0) return o.desc ? -c : c;
+    }
+    return 0;
+  });
+}
+
+function project(rows, select) {
+  if (!select) return rows.map(r => ({ ...r }));
+  return rows.map(r => {
+    const o = {};
+    for (const c of select) o[c] = r[c] === undefined ? null : r[c];
+    return o;
+  });
+}
+
+/** Full read: filter → order → offset/limit → select. Returns new objects. */
+function runQuery(rows, params) {
+  const q = typeof params === 'string' ? parseQuery(params) : params;
+  let out = orderRows(filterRows(rows, q.filters), q.order);
+  if (q.offset) out = out.slice(q.offset);
+  if (q.limit !== null && !Number.isNaN(q.limit)) out = out.slice(0, q.limit);
+  return project(out, q.select);
+}
+
+/** Equality key used by PATCH/DELETE (col=eq.val) — compares as text, like the URL did. */
+function matches(row, col, val) {
+  const v = row[col];
+  return v !== null && v !== undefined && String(v) === String(val);
+}
+return { parseQuery: parseQuery, runQuery: runQuery };
+})();
+
+// Reads are tried twice: under load Apps Script now and then drops an answer. Writes are sent once,
+// so a lost answer never saves the same thing twice.
+const GW_READ_OPS = ['me', 'get', 'batch'];
+function gwPost(req, tries){
+  return fetch(GATEWAY_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(req) })
+    .then(r => { if (!r.ok) throw new Error('The Telos server did not answer. Check your connection and try again.'); return r.json(); })
+    .catch(ex => {
+      if (tries > 1) return new Promise(res => setTimeout(res, 800)).then(() => gwPost(req, tries - 1));
+      throw new Error(/did not answer/.test(ex && ex.message) ? ex.message : 'The Telos server could not be reached. Please try again in a moment.');
+    });
+}
+// One request to the gateway. Resolves with its data; rejects with the gateway's own message and
+// e.status (401 = the sign-in is no longer accepted). The sb* wrappers below decide what a 401 means.
+function gw(op, body){
+  const tries = GW_READ_OPS.includes(op) ? 2 : 1;
+  return (fbUser ? fbUser.getIdToken() : Promise.resolve(null))
+    .then(t => { const req = Object.assign({}, body || {}, { op }); if (t) req.idToken = t; return gwPost(req, tries); })
+    .then(res => {
+      if (res && res.ok) return res.data;
+      const e = new Error((res && res.message) || 'Request failed'); e.status = res && res.status;
+      throw e;
+    });
+}
+
+// Reads that start together go as one 'batch' (up to 30 per round trip): a screen that asks for ten
+// things at once waits one round trip, not ten.
+let gwQueue = [], gwTimer = null;
+function gwFlush(){
+  gwTimer = null;
+  while (gwQueue.length) {
+    const part = gwQueue.splice(0, 30);
+    if (part.length === 1) { gw(part[0].req.op, part[0].req).then(part[0].ok, part[0].fail); continue; }
+    gw('batch', { reqs: part.map(p => p.req) }).then(res => {
+      res.forEach((r, i) => {
+        if (r.ok) part[i].ok(r.data);
+        else { const e = new Error(r.message || 'Request failed'); e.status = r.status; part[i].fail(e); }
+      });
+    }, e => part.forEach(p => p.fail(e)));
+  }
+}
+function gwRead(req){
+  return new Promise((ok, fail) => {
+    gwQueue.push({ req, ok, fail });
+    if (gwQueue.length >= 30) { clearTimeout(gwTimer); gwFlush(); }
+    else if (!gwTimer) gwTimer = setTimeout(gwFlush, 15);
+  });
+}
+
+// ── Held copies ──
+const GW_TTL = 5 * 60 * 1000, GW_TTL_LIVE = 30 * 1000;
+let gwHeld = {};          // 'table' (whole) or 'table?params' → { at, name, rows: Promise }
+let gwWrites = 0;         // counts writes, so a refresh that raced one can tell
+function gwTtl(name){ return GW_LIVE.includes(name) ? GW_TTL_LIVE : GW_TTL; }
+function gwHold(key, name, req){
+  let h = gwHeld[key];
+  if (h && Date.now() - h.at < gwTtl(name)) return h.rows;
+  h = gwHeld[key] = { at: Date.now(), name, rows: gwRead(req) };
+  // a failed read is tried again next time - except a table or view the gateway does not have (404),
+  // which asking again within the TTL would not change
+  h.rows.catch(e => { if (gwHeld[key] === h && !(e && e.status === 404)) delete gwHeld[key]; });
+  return h.rows;
+}
+function gwTable(name){ return gwHold(name, name, { op: 'get', table: name, params: '' }); }
+// Drop what is held of one table or view; the next read fetches it again.
+function sbForget(name){ Object.keys(gwHeld).forEach(k => { if (gwHeld[k].name === name) delete gwHeld[k]; }); }
+function gwWrote(name){ gwWrites++; sbForget(name); GW_VIEWS.forEach(sbForget); }
+const gwClone = x => JSON.parse(JSON.stringify(x));
+function gwQuery(name, params){
+  if (GW_WHOLE.includes(name)) return gwTable(name).then(rows => gwClone(TELOS_QUERY.runQuery(rows, params || '')));
+  return gwHold(name + '?' + (params || ''), name, { op: 'get', table: name, params: params || '' }).then(gwClone);
+}
+// The embedded selects the pages use (PostgREST joins; the gateway has none): parent>child → how rows join
+const GW_REL = {
+  'student_requirement_courses>courses': { local: 'course_id', remote: 'course_id', one: true },
+};
+function gwSplitTop(s){   // "a,b(c,d),e" → ["a", "b(c,d)", "e"]
+  const out = []; let cur = '', depth = 0;
+  for (const ch of s) {
+    if (ch === '(') depth++; else if (ch === ')') depth--;
+    if (ch === ',' && !depth) { out.push(cur); cur = ''; } else cur += ch;
+  }
+  if (cur) out.push(cur);
+  return out.map(x => x.trim()).filter(Boolean);
+}
+// sbGet's engine: a PostgREST query string, answered from held tables (joins resolved here)
+function gwGet(table, params){
+  return Promise.resolve().then(() => {
+    params = String(params || '');
+    let sel = null; const base = [];
+    params.split('&').filter(Boolean).forEach(p => {
+      const eq = p.indexOf('=');
+      if (eq > 0 && decodeURIComponent(p.slice(0, eq)) === 'select') sel = decodeURIComponent(p.slice(eq + 1));
+      else base.push(p);
+    });
+    if (sel === null || sel.indexOf('(') < 0) return gwQuery(table, params);
+    const cols = [], embeds = [];
+    gwSplitTop(sel).forEach(tok => {
+      const m = tok.match(/^([a-z_0-9]+)(!inner)?\((.*)\)$/);
+      if (!m) { cols.push(tok); return; }
+      const rel = GW_REL[table + '>' + m[1]];
+      if (!rel) throw new Error('Telos: no join from ' + table + ' to ' + m[1]);
+      embeds.push({ name: m[1], inner: !!m[2], cols: m[3], rel });
+      if (!cols.includes(rel.local) && !cols.includes('*')) cols.push(rel.local);
+    });
+    return gwQuery(table, base.concat('select=' + cols.join(',')).join('&')).then(rows => Promise.all(embeds.map(e => {
+      const keys = Array.from(new Set(rows.map(r => r[e.rel.local]).filter(v => v != null)));
+      if (!keys.length) return [];
+      const want = e.cols === '*' ? '*' : gwSplitTop(e.cols).concat(gwSplitTop(e.cols).includes(e.rel.remote) ? [] : [e.rel.remote]).join(',');
+      const list = 'in.(' + keys.map(v => '"' + String(v).replace(/"/g, '') + '"').join(',') + ')';
+      return gwQuery(e.name, e.rel.remote + '=' + encodeURIComponent(list) + '&select=' + want);
+    })).then(kids => {
+      embeds.forEach((e, i) => {
+        const by = {};
+        kids[i].forEach(k => { const key = String(k[e.rel.remote]); (by[key] = by[key] || []).push(k); });
+        rows.forEach(r => { const hit = by[String(r[e.rel.local])] || []; r[e.name] = e.rel.one ? (hit[0] || null) : hit; });
+        if (e.inner) rows = rows.filter(r => e.rel.one ? r[e.name] : r[e.name].length);
+      });
+      return rows;
+    }));
+  });
+}
+// Writes go alone (never in a batch) and drop the held copy of what they changed
+function gwWrite(op, table, body){
+  return gw(op, Object.assign({ table }, body)).then(r => { gwWrote(table); return r; }, e => { gwWrote(table); throw e; });
+}
+
+// ── Firebase, loaded once; resolves with the kept sign-in (or null) ──
+function fbLoad(){
+  if (fbReady) return fbReady;
+  fbReady = Promise.all([import('https://www.gstatic.com/firebasejs/' + FB_VER + '/firebase-app.js'), import('https://www.gstatic.com/firebasejs/' + FB_VER + '/firebase-auth.js')])
+    .then(m => { fbMod = m[1]; fbAuth = fbMod.initializeAuth(m[0].initializeApp(FIREBASE_CONFIG), { persistence: fbMod.browserLocalPersistence, popupRedirectResolver: fbMod.browserPopupRedirectResolver }); })
+  /* localStorage only: getAuth() + setPersistence() moved the kept sign-in to IndexedDB and back on each page load, which signed the other open suite tabs out */
+    .then(() => new Promise(res => {
+      let first = true;
+      fbMod.onAuthStateChanged(fbAuth, u => {
+        if (first) { first = false; res(u); return; }
+        // later changes come from other suite tabs: signed out there → signed out here
+        if (!u && fbUser) { fbUser = null; if (authUser) handleSignOut(); }
+      });
+    }));
+  fbReady.catch(() => { fbReady = null; });   // a failed load (offline) is tried again on the next click
+  return fbReady;
+}
+// The Google window. Resolves with the Firebase user; rejects with a message for the sign-in card
+// (an empty one when the person simply closed the window).
+function gwSignIn(){
+  return fbLoad().then(() => {
+    const p = new fbMod.GoogleAuthProvider(); p.setCustomParameters({ hd: ALLOWED_DOMAIN, prompt: 'select_account' });
+    return fbMod.signInWithPopup(fbAuth, p);
+  }).then(r => {
+    const email = String(r.user.email || '').toLowerCase();
+    if (email.slice(-(ALLOWED_DOMAIN.length + 1)) !== '@' + ALLOWED_DOMAIN)
+      return fbMod.signOut(fbAuth).then(() => { throw new Error('Please sign in with your @' + ALLOWED_DOMAIN + ' account (you used ' + email + ').'); });
+    gwTouch(true);
+    return r.user;
+  }, ex => {
+    const code = ex && ex.code;
+    if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') throw new Error('');
+    if (code === 'auth/popup-blocked') throw new Error('Your browser blocked the Google window. Allow pop-ups for this site, then try again.');
+    throw new Error((ex && ex.message) || 'Sign-in failed');
+  });
+}
+// The sign-in kept from before (this tab, another tab, another suite app), unless it has been idle too long
+function gwRestore(){
+  return fbLoad().then(u => {
+    if (!u) return null;
+    if (gwIdleTooLong()) return fbMod.signOut(fbAuth).then(() => null);
+    gwTouch(true);
+    return u;
+  }, ex => { console.warn('Telos: sign-in did not load -', ex && ex.message); return null; });
+}
+// Who this is, and - in the same round trip - every table the first screen reads
+function gwEnter(user, prefetch){
+  fbUser = user; gwHeld = {};
+  const me = gwRead({ op: 'me' });
+  (prefetch || []).forEach(gwTable);
+  return me.then(m => {
+    const email = String(m.email || user.email || '').toLowerCase();
+    authUser = { email, name: m.name || user.displayName || email.split('@')[0], faculty: !!m.faculty, chair: !!m.chair,
+                 student: !!m.student, studentId: m.studentId == null ? null : String(m.studentId), owner: !!m.owner };
+    return authUser;
+  }, e => { fbUser = null; authUser = null; throw e; });
+}
+function gwSignOut(){
+  fbUser = null; authUser = null; gwHeld = {};
+  return fbMod && fbAuth ? fbMod.signOut(fbAuth).catch(() => {}) : Promise.resolve();
+}
+
+// ── 8 hours without use signs you out, in every tab of the suite (same key as Ergon and Arete) ──
+const GW_IDLE_MS = 8 * 3600 * 1000, GW_LAST_KEY = 'paideia_last_active';
+let gwLastTouch = 0;
+function gwLastActive(){ try { return Number(localStorage.getItem(GW_LAST_KEY)) || 0; } catch (e) { return 0; } }
+function gwTouch(force){ const t = Date.now(); if (!force && t - gwLastTouch < 60000) return; gwLastTouch = t; try { localStorage.setItem(GW_LAST_KEY, String(t)); } catch (e) {} }
+function gwIdleTooLong(){ const a = gwLastActive(); return !!a && Date.now() - a > GW_IDLE_MS; }
+['pointerdown', 'keydown', 'scroll'].forEach(ev => window.addEventListener(ev, () => { if (authUser) gwTouch(); }, { passive: true }));
+function gwCheckIdle(){
+  if (!(authUser && gwIdleTooLong())) return false;
+  showToast('Signed out after 8 hours without use');
+  handleSignOut();
+  return true;
+}
+setInterval(gwCheckIdle, 60000);
+
+// ── Staying current ──
+// What the other side writes (a meeting request, a reply, a change to the plan) has to reach this
+// page without a reload: when the tab comes back into view after a while away, and every 3 minutes
+// while it is on screen, the live tables are dropped and the page reads what it shows again
+// (telosRefreshLive, below in each page), redrawing only if something changed.
+const GW_POLL_MS = 3 * 60 * 1000;
+let gwHiddenAt = 0, gwLastLive = Date.now(), gwLiveBusy = false;
+function gwRefreshLive(){
+  if (!authUser || gwLiveBusy || typeof telosRefreshLive !== 'function') return;
+  gwLastLive = Date.now(); gwLiveBusy = true;
+  GW_LIVE.forEach(sbForget);
+  Promise.resolve().then(telosRefreshLive)
+    .catch(e => console.warn('Telos: refresh failed -', e && e.message))
+    .then(() => { gwLiveBusy = false; });
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') { gwHiddenAt = Date.now(); return; }
+  if (gwCheckIdle()) return;
+  if (gwHiddenAt && Date.now() - gwHiddenAt > 15000) gwRefreshLive();
+});
+setInterval(() => { if (document.visibilityState === 'visible' && Date.now() - gwLastLive >= GW_POLL_MS) gwRefreshLive(); }, 30000);
+// Someone typing must not have the screen redrawn under them
+function gwEditing(){
+  const a = document.activeElement;
+  if (!a || a === document.body) return false;
+  return a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || a.isContentEditable
+      || (a.tagName === 'INPUT' && !/^(button|submit|checkbox|radio|reset|file)$/i.test(a.type || ''));
+}
+
+// ── DATA HELPERS: the sb* calls the page makes, sent to the gateway ──
+// Same names, arguments and return values as the PostgREST wrappers they replace. Firebase renews
+// the Google token by itself; a 401 from the gateway means the sign-in itself is gone, and every
+// request answers it the same way.
 function sbSessionExpired(){
   showToast('Session expired. Please sign in again.');
   handleSignOut();
   return new Error('Session expired');
 }
+function sbFail(e){
+  if (e && e.status === 401 && isSignedIn()) return sbSessionExpired();
+  return new Error((e && e.message) || 'Request failed');
+}
 
 async function sbGet(table, params='') {
-  await sbFresh();
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${params}`, {
-    headers: sbHeaders(),
-  });
-  if (r.status === 401) throw sbSessionExpired();
-  if (!r.ok) {
-    const body = await r.json().catch(()=>({}));
-    throw new Error(body.message || body.hint || `HTTP ${r.status}`);
-  }
-  return r.json();
+  if (!isSignedIn()) throw new Error('Not authenticated');
+  try { return await gwGet(table, params); }
+  catch (e) { throw sbFail(e); }
 }
 
 async function sbPatch(table,col,val,row){
-  await sbFresh();
-  const r=await fetch(`${SUPABASE_URL}/rest/v1/${table}?${col}=eq.${encodeURIComponent(val)}`,{method:'PATCH',headers:sbHeaders(),body:JSON.stringify(row)});
-  if(r.status===401) throw sbSessionExpired();
-  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.message||`PATCH failed: ${r.status}`);}
-  // Every request asks for return=representation, so a PATCH that matched no
-  // row comes back 200 with []. Row security refusing a write looks exactly
+  if (!isSignedIn()) throw new Error('Not authenticated');
+  let body;
+  try { body = await gwWrite('patch', table, { col, val: String(val), patch: row }); }
+  catch (e) { throw sbFail(e); }
+  // A patch that matched no row comes back as []. The access rules refusing a write look exactly
   // like this. Reporting it as a save is how writing silently goes nowhere.
-  const body=await r.json().catch(()=>null);
   if(Array.isArray(body)&&body.length===0) throw new Error('Nothing was saved - the record was not found, or the database refused the change');
   return body;
 }
 async function sbInsert(table,row){
-  await sbFresh();
-  const r=await fetch(`${SUPABASE_URL}/rest/v1/${table}`,{method:'POST',headers:sbHeaders(),body:JSON.stringify(row)});
-  if(r.status===401) throw sbSessionExpired();
-  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.message||`POST failed: ${r.status}`);}
-  return r.json();
+  if (!isSignedIn()) throw new Error('Not authenticated');
+  try { return await gwWrite('insert', table, { rows: Array.isArray(row) ? row : [row] }); }
+  catch (e) { throw sbFail(e); }
 }
-// PostgREST upsert: 중복 키면 UPDATE, 없으면 INSERT
+// upsert: 중복 키면 UPDATE, 없으면 INSERT (onConflict names the columns that make a row the same row)
 async function sbUpsert(table,row,onConflict){
-  await sbFresh();
-  const r=await fetch(`${SUPABASE_URL}/rest/v1/${table}?on_conflict=${onConflict}`,{
-    method:'POST',
-    headers:sbHeaders({'Prefer':'resolution=merge-duplicates,return=representation'}),
-    body:JSON.stringify(row)});
-  if(r.status===401) throw sbSessionExpired();
-  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.message||e.hint||`UPSERT failed: ${r.status}`);}
-  return r.json();
+  if (!isSignedIn()) throw new Error('Not authenticated');
+  try { return await gwWrite('upsert', table, { rows: Array.isArray(row) ? row : [row], onConflict }); }
+  catch (e) { throw sbFail(e); }
 }
 async function sbDelete(table,col,val){
-  await sbFresh();
-  const r=await fetch(`${SUPABASE_URL}/rest/v1/${table}?${col}=eq.${encodeURIComponent(val)}`,{method:'DELETE',headers:sbHeaders()});
-  if(r.status===401) throw sbSessionExpired();
-  if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.message||`DELETE failed: ${r.status}`);}
+  if (!isSignedIn()) throw new Error('Not authenticated');
+  try { await gwWrite('delete', table, { col, val: String(val) }); }
+  catch (e) { throw sbFail(e); }
 }
-function isSignedIn(){return !!supabaseUser?.access_token;}
-let loginAttempts = 0;
-let loginLocked = false;
-  
-// ── SESSION ──
-// Kept in sessionStorage, not localStorage: a refresh or an accidental back
-// keeps you signed in, closing the tab does not. This app shows a student's
-// whole academic record, and some of them will open it on a shared machine.
-const SESSION_KEY = 'telos_student_session';
-// Paideia: the suite apps share this origin, so each also keeps the session under one shared
-// key. Signing in once (on the Paideia page or in any app) carries over to the others in the
-// same tab, and signing out of one signs out of all of them.
-const SUITE_KEY  = 'paideia_session';
-const SUITE_KEYS = ['paideia_session', 'telos_faculty_session', 'telos_student_session', 'taesylla_session', 'ergon_session', 'paideia_gcal'];
+function isSignedIn(){ return !!(authUser && fbUser); }
 
-// Tabs opened from Paideia start with a copy of one session. Supabase rotates the refresh token on every renewal,
-// so a tab hands each renewed session to the other suite tabs (same origin), and takes a newer one for the same
-// person from them. Without this, the next tab to renew would be refused and the session revoked.
-var SUITE_CH = 'BroadcastChannel' in window ? new BroadcastChannel('paideia_suite') : null;
-function saveSession(quiet){
-  try{ const v = JSON.stringify(supabaseUser); sessionStorage.setItem(SESSION_KEY, v); sessionStorage.setItem(SUITE_KEY, v); }catch(e){}
-  if(!quiet && SUITE_CH && supabaseUser) SUITE_CH.postMessage({ session: supabaseUser });
-}
-if(SUITE_CH) SUITE_CH.onmessage = e => {
-  const s = e.data && e.data.session, me = supabaseUser && supabaseUser.user && supabaseUser.user.email;
-  if(!s || !s.access_token || !me || !s.user || s.user.email !== me || (s.expires_at || 0) <= (supabaseUser.expires_at || 0)) return;
-  supabaseUser = s; saveSession(true);
-};
-function clearSession(){
-  try{ SUITE_KEYS.forEach(k => sessionStorage.removeItem(k)); }catch(e){}
-}
-// The newer of this app's own session and the shared one: a token renewed in another app wins.
-function newestSession(){
-  return [SESSION_KEY, SUITE_KEY].map(k => { try{ return JSON.parse(sessionStorage.getItem(k) || 'null'); }catch(e){ return null; } })
-    .filter(x => x && x.access_token).sort((a, b) => (b.expires_at || 0) - (a.expires_at || 0))[0] || null;
+// ── AUTH ──
+// The sign-in card: shown until a sign-in is restored or made. While Firebase looks for a kept
+// sign-in it says so instead of offering the button, so nobody clicks into a second sign-in.
+function showWall(state, msg){
+  const wall = document.getElementById('login-wall');
+  const btn  = document.getElementById('wall-google');
+  const sub  = document.getElementById('wall-sub');
+  const err  = document.getElementById('wall-error');
+  if (state === 'hidden') { wall.style.display = 'none'; return; }
+  wall.style.display = 'flex';
+  btn.hidden   = state === 'checking';
+  btn.disabled = state === 'busy';
+  btn.querySelector('span').textContent = state === 'busy' ? 'Signing in…' : 'Sign in with Google';
+  sub.textContent = state === 'checking' ? 'Checking your sign-in…' : 'Sign in with your Taejae Google account';
+  if (msg !== undefined) err.textContent = msg;
+  if (state === 'ready') setTimeout(() => btn.focus(), 0);
 }
 
-// Access tokens last about an hour, so a restored one is often already stale.
-// The refresh token buys a new one without asking for the password again; if
-// that fails the session is gone and the wall comes back.
-async function restoreSession(){
-  const saved=newestSession();
-  if(!saved?.access_token) return false;
-  supabaseUser=saved; saveSession();
-
-  const expiresSoon = !saved.expires_at || (saved.expires_at*1000 - Date.now() < 60000);
-  if(expiresSoon){
-    if(!saved.refresh_token){ supabaseUser=null; clearSession(); return false; }
-    try{
-      const r=await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`,{
-        method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},
-        body:JSON.stringify({refresh_token:saved.refresh_token})});
-      if(!r.ok) throw new Error('refresh failed');
-      supabaseUser=await r.json();
-      saveSession();
-    }catch(e){ supabaseUser=null; clearSession(); return false; }
+// After a sign-in, or a kept one: the gateway says who you are, then the data. A faculty member who
+// signs in here (a bookmark, a shared link) is sent on to the faculty app; the sign-in goes with them.
+async function enterStudentApp(user){
+  const me = await gwEnter(user, GW_PREFETCH);
+  if (!me.student) {
+    if (me.faculty) { location.replace(new URL('../', location.href.split('#')[0]).href); return false; }
+    await gwSignOut();
+    throw new Error(`No student record found for ${me.email}. Please contact the program office.`);
   }
+  showWall('hidden');
+  document.getElementById('src-dot').className = 'src-dot authed';
+  await loadData();
   return true;
 }
 
-// ── AUTH ──
-async function handleWallLogin(){
-  const email=document.getElementById('wall-email').value.trim();
-  const password=document.getElementById('wall-password').value;
-  const errEl=document.getElementById('wall-error');
-  const btn=document.getElementById('wall-submit');
-  
-  if (loginLocked) return;                          // ← 여기 추가
-  if (!email || !password) { errEl.textContent = 'Email and password are required.'; return; }
-  if (!email.endsWith('@taejae.ac.kr')) {
-    errEl.textContent = 'Please use your @taejae.ac.kr institutional email.';
-    btn.textContent = 'Sign in'; btn.disabled = false;
-    return;
+async function handleGoogleSignIn(){
+  showWall('busy', '');
+  try {
+    const user = await gwSignIn();
+    await enterStudentApp(user);
+  } catch(e) {
+    if (fbUser || authUser) await gwSignOut();
+    showWall('ready', (e && e.message) || '');
   }
-  btn.textContent='Signing in…';btn.disabled=true;errEl.textContent='';
-  try{
-    const r=await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`,{
-      method:'POST',headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},
-      body:JSON.stringify({email,password})});
-    const data=await r.json();
-    if(!r.ok) throw new Error(data.error_description||data.msg||'Login failed');
-    supabaseUser=data;
-    const studRes=await fetch(
-      `${SUPABASE_URL}/rest/v1/students?email=eq.${encodeURIComponent(email)}&select=id,name_en,must_change_password`,
-      {headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${data.access_token}`}});
-    const studData=await studRes.json();
-    if(!studData.length) throw new Error('No student record found. Please contact the program office.');
-    const mustChange=studData[0].must_change_password===true;
-    document.getElementById('login-wall').style.display='none';
-    document.getElementById('src-dot').className='src-dot authed';
-    if(mustChange){
-      document.getElementById('pw-change-wall').style.display='flex';
-      document.getElementById('pw-new').focus();
-      return;
-    }
-    saveSession();
-    await loadData();
-  } catch(e){
-    loginAttempts++;
-    if (loginAttempts >= 5) {
-      loginLocked = true;
-      errEl.textContent = 'Too many failed attempts. Please wait 30 seconds.';
-      btn.disabled = true;
-      setTimeout(() => {
-        loginAttempts = 0; loginLocked = false;
-        btn.disabled = false; btn.textContent = 'Sign in'; errEl.textContent = '';
-      }, 30000);
-    } else {
-      errEl.textContent = e.message;
-      btn.textContent = 'Sign in'; btn.disabled = false;
-    }
-  }
-}
-  
-async function handlePasswordChange(){
-  const pw1=document.getElementById('pw-new').value;
-  const pw2=document.getElementById('pw-confirm').value;
-  const errEl=document.getElementById('pw-error');
-  const btn=document.getElementById('pw-submit');
-  errEl.textContent='';
-  if(pw1.length<8){errEl.textContent='Password must be at least 8 characters.';return;}
-  if(pw1!==pw2){errEl.textContent='Passwords do not match.';return;}
-  btn.textContent='Saving…';btn.disabled=true;
-  try{
-    const r=await fetch(`${SUPABASE_URL}/auth/v1/user`,{
-      method:'PUT',headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${supabaseUser.access_token}`,'Content-Type':'application/json'},
-      body:JSON.stringify({password:pw1})});
-    if(!r.ok){const e=await r.json();throw new Error(e.msg||'Password change failed');}
-    const mode=document.getElementById('pw-change-wall').dataset.mode||'first';
-    if(mode==='first'){
-      const email=supabaseUser.user?.email||'';
-      const patchRes=await fetch(`${SUPABASE_URL}/rest/v1/students?email=eq.${encodeURIComponent(email)}`,{
-        method:'PATCH',headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${supabaseUser.access_token}`,'Content-Type':'application/json'},
-        body:JSON.stringify({must_change_password:false})});
-      if(!patchRes.ok){const e=await patchRes.json().catch(()=>({}));throw new Error(`Profile update failed: ${e.message||patchRes.status}`);}
-    }
-    saveSession();
-    document.getElementById('pw-change-wall').style.display='none';
-    document.getElementById('pw-new').value='';
-    document.getElementById('pw-confirm').value='';
-    btn.textContent='Set password & continue';btn.disabled=false;
-    showToast('Password set — welcome!');
-    if(!dataLoaded) await loadData();
-  }catch(e){
-    errEl.textContent=e.message;
-    btn.textContent='Set password & continue';btn.disabled=false;
-  }
-}
-
-function showChangePwModal(){
-  document.getElementById('pw-wall-title').textContent='Change password';
-  document.getElementById('pw-wall-desc').textContent='Enter your new password below.';
-  document.getElementById('pw-submit').textContent='Update password';
-  document.getElementById('pw-new').value='';
-  document.getElementById('pw-confirm').value='';
-  document.getElementById('pw-error').textContent='';
-  document.getElementById('pw-change-wall').dataset.mode='change';
-  document.getElementById('pw-change-wall').style.display='flex';
-  document.getElementById('pw-new').focus();
 }
 
 async function handleSignOut(){
-  if(supabaseUser?.access_token){
-    await fetch(`${SUPABASE_URL}/auth/v1/logout`,{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${supabaseUser.access_token}`}}).catch(()=>{});
-  }
-  clearSession();
-  supabaseUser=null;studentData=null;scheduledMeetings=[];allMeetings=[];allFaculty=[];availMap={};sessionCount=0;dataLoaded=false;
+  await gwSignOut();
+  // a calendar token shared with the other suite apps in this tab goes too
+  try{ sessionStorage.removeItem('paideia_gcal'); }catch(e){}
+  studentData=null;scheduledMeetings=[];allMeetings=[];allFaculty=[];availMap={};sessionCount=0;dataLoaded=false;
   document.getElementById('nav-user-btn').style.display='none';
   document.getElementById('src-dot').className='src-dot';
   document.getElementById('src-label').textContent='Not signed in';
   closeUserMenu();
-  document.getElementById('wall-email').value='';
-  document.getElementById('wall-password').value='';
-  document.getElementById('wall-error').textContent='';
-  document.getElementById('wall-submit').textContent='Sign in';
-  document.getElementById('wall-submit').disabled=false;
-  document.getElementById('login-wall').style.display='flex';
+  showWall('ready', '');
+}
+
+// ── STAYING CURRENT ──
+// Called by the data layer when the tab comes back into view and every 3 minutes while it is on
+// screen (it has just dropped its copies of the live tables). An advisor's confirmation, a request
+// to reschedule or a reply reaches this page without a reload: meetings and messages are read again,
+// and the page is redrawn only if something changed, and not under someone typing.
+let liveSig = '';
+async function telosRefreshLive(){
+  if(!dataLoaded || !isSignedIn() || !studentData) return;
+  const sid = studentData.id, before = gwWrites;
+  const [meetingRows, histRows, studentLogRows, reqNoteRows, reqConfirmRows] = await Promise.all([
+    sbGet(TBL_MEETING,`student_id=eq.${sid}&status=in.(scheduled,rescheduling)&order=meeting_date.asc`),
+    sbGet(TBL_MEETING,
+      `student_id=eq.${sid}&order=meeting_date.desc&select=id,meeting_date,faculty_email,meeting_format,meeting_type,status,student_agenda,student_log_id`),
+    sbGet(TBL_STUDENT_LOG, `student_id=eq.${sid}&select=student_log_id,meeting_id,reflection,key_takeaway,next_step`),
+    sbGet(TBL_REQ_NOTE,    `student_id=eq.${sid}&order=created_at.asc`).catch(()=>reqNotes),
+    sbGet(TBL_CAT_CONFIRM, `student_id=eq.${sid}`).catch(()=>reqConfirms),
+  ]);
+  // a save made meanwhile has already updated the page; this older read must not undo it
+  if(gwWrites !== before || !dataLoaded) return;
+  const sig = JSON.stringify([meetingRows, histRows, studentLogRows, reqNoteRows, reqConfirmRows]);
+  if(sig === liveSig) return;
+  liveSig = sig;
+  const studentLogMap = {};
+  studentLogRows.forEach(log => { studentLogMap[log.meeting_id] = log; });
+  histRows.forEach(m => { m.student_log = studentLogMap[m.id] || null; });
+  scheduledMeetings = meetingRows;
+  allMeetings       = histRows;
+  sessionCount      = histRows.filter(m => m.status === 'completed').length;
+  reqNotes    = reqNoteRows || [];
+  reqConfirms = reqConfirmRows || [];
+  if(!gwEditing()) renderCurrent();
 }
 
 // ── DATA LOADING ──
@@ -1651,16 +2261,10 @@ async function loadData(){
   dot.className='src-dot loading';
   lbl.textContent='Loading…';
   try{
-    const email=supabaseUser?.user?.email||'';
-    // 1. 학생 본인 정보
-    const rows=await sbGet(TBL_STUDENTS,`email=eq.${encodeURIComponent(email)}&select=*`);
-    if(!rows.length){
-      // A faculty member who signs in here is sent on to the faculty app, with the session
-      let fac=[];
-      try{ fac=await sbGet('faculty_profiles',`email=ilike.${encodeURIComponent(email)}&select=email`); }catch(e){}
-      if(fac.length){ saveSession(); location.replace(new URL('../', location.href.split('#')[0]).href); return; }
-      throw new Error('Student record not found for '+email);
-    }
+    const email=authUser?.email||'';
+    // 1. 학생 본인 정보 - the gateway's 'me' named the record this sign-in belongs to
+    const rows=await sbGet(TBL_STUDENTS,`id=eq.${encodeURIComponent(authUser?.studentId||'')}&select=*`);
+    if(!rows.length) throw new Error('Student record not found for '+email);
     studentData=rows[0];
     profileDraft={};
     const sid=studentData.id;
@@ -1710,6 +2314,7 @@ async function loadData(){
         .catch(e=>{console.warn('self-designed subject list unavailable:',e.message);return[];})
     ]);
 
+    liveSig = JSON.stringify([meetingRows, histRows, studentLogRows, reqNoteRows, reqConfirmRows]);
     const studentLogMap = {};
     studentLogRows.forEach(log => {
       studentLogMap[log.meeting_id] = log;
@@ -1807,7 +2412,6 @@ async function loadData(){
     document.getElementById('nav-user-btn').style.display='flex';
     dot.className='src-dot authed';
     lbl.textContent=`Telos · Live`;
-    document.getElementById('setup-banner').style.display='none';
     STUDENT_TIMEZONE = studentData.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone;
     dataLoaded=true;
     renderCurrent();
@@ -1832,8 +2436,8 @@ function loadFallback(){
   dataLoaded = true;
   document.getElementById('nav-avatar').textContent = '—';
   document.getElementById('nav-name').textContent = '';
-  document.getElementById('dd-name').textContent = supabaseUser?.user?.email || '—';
-  document.getElementById('dd-email').textContent = supabaseUser?.user?.email || '';
+  document.getElementById('dd-name').textContent = authUser?.email || '—';
+  document.getElementById('dd-email').textContent = authUser?.email || '';
   document.getElementById('nav-user-btn').style.display = 'flex';
   document.getElementById('src-dot').className = 'src-dot error';
   document.getElementById('src-label').textContent = 'Connection failed';
@@ -1881,351 +2485,263 @@ function greetHTML(name){
   const term = (m => m >= 7 ? 'Fall ' + d.getFullYear() : m <= 5 ? 'Spring ' + d.getFullYear() : 'Summer ' + d.getFullYear())(d.getMonth());
   return `<div class="greet"><p class="greet-h">Welcome${first ? ', ' + esc(first) : ''}</p><p class="greet-s">${date} · ${term}</p></div>`;
 }
+// ── HOME ──────────────────────────────────────────────────────────────────
+//
+// Paideia's body, December 2026. The page used to open with three tinted stat
+// boxes, a collapsible "Getting started" card and a stack of bordered cards,
+// each with its own coloured head - the dialect this app inherited from the
+// faculty one. What it says has not changed; how it says it now follows the
+// suite: a hairline figure strip, plain sections under a rule in the ink, and
+// Arete's 14 px square as the one mark for state. Telos blue appears once per
+// page, in the band at the top, not on every card.
+//
+// The order is the order a student needs: what to do next, where the degree
+// stands, the meeting that is booked, requests still moving, who can be asked,
+// what has already happened.
 function renderOverview(){
   const s = studentData;
   const confirmed    = scheduledMeetings.filter(m=>m.advisor_confirmed && m.status==='scheduled');
   const pending      = scheduledMeetings.filter(m=>!m.advisor_confirmed && m.status==='scheduled');
   const rescheduling = scheduledMeetings.filter(m=>m.status==='rescheduling');
   const pct          = calcProfilePct(s);
+  const waiting      = pending.length + rescheduling.length;
+  const needsYou     = rescheduling.length + pending.filter(m=>m.created_by==='advisor').length;
 
-  // ── Stat cards ──
-  const nextDateStr  = confirmed.length ? new Date(confirmed[0].meeting_date+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}) : '—';
-  const pendingCount = pending.length + rescheduling.length;
-  const statHtml = `
-    <div class="stat-row">
-      <div class="stat-card"><div class="stat-val" style="color:var(--accent)">${sessionCount}</div><div class="stat-lbl">Meetings completed</div></div>
-      <div class="stat-card"><div class="stat-val" style="color:${confirmed.length?'var(--text)':'var(--text3)'}">${nextDateStr}</div><div class="stat-lbl">Next meeting</div></div>
-      <div class="stat-card"><div class="stat-val" style="color:${pendingCount>0?'var(--amber)':'var(--text3)'}">${pendingCount}</div><div class="stat-lbl">Pending requests</div></div>
-    </div>`;
-
-  // ── Welcome banner ──
-  const initials = (s.name_en||'').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
   const welcomeHtml = greetHTML(s.name_en);
 
-  // ── Getting started ──
-  const profileDone  = pct === 100;
-//  const meetingDone  = sessionCount > 0;
+  // ── the figures ──
+  // One strip, three cells, a hairline between them. The label sits under the
+  // figure at 12 px: a label should never be louder than the figure it names.
+  const nextM   = confirmed[0];
+  const nextFac = nextM ? allFaculty.find(f=>f.email===nextM.faculty_email) : null;
+  const nextDay = nextM ? new Date(meetingStuTime(nextM).date+'T00:00:00')
+                            .toLocaleDateString('en-US',{day:'numeric',month:'short'}) : 'None';
+  const figHtml = `
+    <div class="fig">
+      <div><b${sessionCount?'':' class="q"'}>${sessionCount}</b><span>Meetings so far</span></div>
+      <div><b${nextM?'':' class="q"'}>${nextDay}</b><span>${nextM
+        ? 'Next meeting, with ' + esc(facLabel(nextFac, nextM.faculty_email))
+        : 'No meeting booked yet'}</span></div>
+      <div><b class="${needsYou?'w':'q'}">${waiting}</b><span>${waiting
+        ? (needsYou ? 'Waiting on you' : 'Waiting on your advisor')
+        : 'Nothing waiting'}</span></div>
+    </div>`;
+
+  // ── what to do next ──
+  // Four steps, the unfinished ones first. A degree is filled in over four
+  // years, so a requirement counts as started once anything is recorded
+  // against it; otherwise this section would stand open until graduation.
+  const profileDone = pct === 100;
   const meetingDone = scheduledMeetings.some(m => m.created_by === 'student')
-                 || allMeetings.some(m => m.created_by === 'student');
-  const reflDone     = allMeetings.filter(m=>m.status==='completed'&&m.student_log?.reflection).length > 0;
-  // 졸업요건은 4년에 걸쳐 채워지므로 "전부 이수"가 아니라 "한 번이라도 기록함"이 완료 기준.
-  // 그렇지 않으면 Getting started 카드가 졸업 직전까지 사라지지 않는다.
-  const reqTouched   = reqPlan.some(p => p.is_completed) || reqNotes.length > 0
-                    || reqItems.some(r => (r.credits_entered||0) > 0);
+                   || allMeetings.some(m => m.created_by === 'student');
+  const reflDone    = allMeetings.filter(m=>m.status==='completed'&&m.student_log?.reflection).length > 0;
+  const reqTouched  = reqPlan.some(p => p.is_completed) || reqNotes.length > 0
+                   || reqItems.some(r => (r.credits_entered||0) > 0);
 
-  const gsSteps = [
-    {
-      group: 'Set up your record',
-      title: 'Complete your profile',
-      desc:  'Add your career goals, research interests, and strengths so your advisor can prepare.',
-      done:  profileDone,
-      active: !profileDone,
-      btn:   !profileDone ? `<button class="btn-sm-teal" onclick="goToProfile()" style="margin-top:6px;">Go to My Profile →</button>` : '',
-    },
-    {
-      group: 'Set up your record',
-      title: 'Check your graduation requirements',
-      desc:  'Tick off what you have already finished, so your advisor can review it with you.',
-      done:  reqTouched,
-      active: profileDone && !reqTouched,
-      btn:   !reqTouched ? `<button class="btn-sm-teal" onclick="goToRequirements()" style="margin-top:6px;">Go to Requirements →</button>` : '',
-    },
-    {
-      group: 'Start advising',
-      title: 'Request your first meeting',
-      desc:  'Propose a time with your advisor from the Meetings tab.',
-      done:  meetingDone,
-      active: reqTouched && !meetingDone,
-      btn:   reqTouched && !meetingDone ? `<button class="btn-sm-teal" onclick="goToMeetings()" style="margin-top:6px;">Go to Meetings →</button>` : '',
-    },
-    {
-      group: 'Start advising',
-      title: 'Write a reflection',
-      desc:  'After your first meeting, record what you took away and your next steps.',
-      done:  reflDone,
-      active: meetingDone && !reflDone,
-      btn:   meetingDone && !reflDone ? `<button class="btn-sm-teal" onclick="goToMeetings()" style="margin-top:6px;">Go to Meetings →</button>` : '',
-    },
+  const steps = [
+    { t:'Fill in your profile',
+      s:'Your goals, what you want to work on, what you are good at. Your advisor reads it before you meet.',
+      done:profileDone, go:'goToProfile()',      lbl:'Profile' },
+    { t:'Go through your graduation requirements',
+      s:'Tick off what you have finished and plan what is left, so your advisor can go through it with you.',
+      done:reqTouched,  go:'goToRequirements()', lbl:'Requirements' },
+    { t:'Ask for your first meeting',
+      s:'Propose a time that suits you; your advisor confirms it or offers another.',
+      done:meetingDone, go:'goToMeetings()',     lbl:'Meetings' },
+    { t:'Write down what you took from a meeting',
+      s:'A few lines after you meet. Your advisor reads them before the next one.',
+      done:reflDone,    go:'goToMeetings()',     lbl:'Meetings' },
   ];
-
-  const allStepsDone = gsSteps.every(s=>s.done);
-  const doneCount    = gsSteps.filter(s=>s.done).length;
-
-  const stepHtml = st => {
-    const numCls   = st.done ? 'done' : st.active ? 'active' : '';
-    const titleCls = st.done ? 'done' : st.active ? 'active' : 'todo';
-    const descCls  = st.done || st.active ? '' : 'todo';
-    return `<div class="gs-step">
-      <div class="gs-num ${numCls}">${st.done ? '✓' : ''}</div>
-      <div style="flex:1;min-width:0;">
-        <div class="gs-step-title ${titleCls}">${st.title}</div>
-        ${!st.done ? `<div class="gs-step-desc ${descCls}">${st.desc}</div>` : ''}
-        ${st.btn||''}
-      </div>
-    </div>`;
-  };
-
-  const gsGroups = ['Set up your record','Start advising'];
-  const gsGridHtml = `<div class="gs-grid">${gsGroups.map(g=>`
-    <div class="gs-col">
-      <div class="gs-col-lbl">${g}</div>
-      ${gsSteps.filter(s=>s.group===g).map(stepHtml).join('')}
-    </div>`).join('')}</div>`;
-
+  const todo = steps.filter(x=>!x.done), finished = steps.filter(x=>x.done);
   const gsHtml = `
-    <div class="gs-card">
-      <div class="gs-hd" onclick="toggleGs()">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="gs-title">Getting started</span>
-          <span class="gs-pct">${doneCount} of ${gsSteps.length} done</span>
-        </div>
-        <span id="gs-chev" style="font-size:11px;color:var(--text3);transition:transform .2s;">▾</span>
-      </div>
-      ${allStepsDone
-        ? `<div style="padding:10px 14px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--teal);">
-             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="2,8 6,12 14,4"/></svg>
-             All steps complete — keep up the momentum!
-           </div>`
-        : `<div class="gs-body open" id="gs-body">${gsGridHtml}</div>`}
-    </div>`;
+    <div class="sh"><h2>What to do next</h2><span class="lbl">${finished.length} of ${steps.length} done</span></div>
+    ${todo.length ? todo.map((x,i)=>`<div class="att">
+        <span class="mk ${i?'todo':'next'}"></span>
+        <div style="flex:1;min-width:0;"><div class="t">${x.t}</div><div class="s">${x.s}</div></div>
+        <button class="lnk go" onclick="${x.go}">${x.lbl} &rarr;</button>
+      </div>`).join('')
+    : `<div class="att">
+        <span class="mk done"></span>
+        <div style="flex:1;min-width:0;"><div class="t">Nothing needs you right now.</div>
+        <div class="s">Your profile, your requirements and your meetings are all under way.</div></div>
+      </div>`}
+    ${finished.map(x=>`<div class="att">
+      <span class="mk done"></span>
+      <div style="flex:1;min-width:0;"><div class="t done">${x.t}</div></div>
+      <span class="st">Done</span>
+    </div>`).join('')}`;
 
   const ovReqHtml = buildOverviewReqCard();
 
-  // ── Upcoming meetings ──
-  const nextHtml = confirmed.length ? confirmed.map(m=>{
-    const fac = allFaculty.find(f=>f.email===m.faculty_email);
-    return `<div class="card accent-teal" style="margin-bottom:10px;">
-      <div class="card-hd teal-bg">
-        <div><div class="card-title" style="color:#085041;">Upcoming meeting</div>
-        <div class="card-sub">${esc(facLabel(fac, m.faculty_email))}</div></div>
-        <span class="bdg bdg-teal">Confirmed</span>
-      </div>
-      <div class="card-body">
-        <div style="font-size:15px;font-weight:600;margin-bottom:3px;">${formatDate(meetingStuTime(m).date)}</div>
-        ${m.confirmed_start_time ? `
-          <div class="spop-tz" style="text-align:left;margin-bottom:4px;">
-            <div class="spop-tz-line" style="justify-content:flex-start;font-size:12px;font-weight:500;color:var(--text);">
-              <span class="tz-pill">${tzAbbr(STUDENT_TIMEZONE)||'local'}</span>
-              ${meetingStuTime(m).time}
-            </div>
-            <div class="spop-tz-line" style="justify-content:flex-start;">
-              <span class="tz-pill">${tzAbbr(getFacTz(m.faculty_email))}</span>
-              ${meetingStuTime(m).date!==m.meeting_date?formatShortDate(m.meeting_date)+' · ':''}${m.confirmed_start_time.slice(0,5)}
-            </div>
-          </div>` : ''}
-        <div style="font-size:12px;color:var(--text2);margin-bottom:12px;">${esc(m.meeting_format||'Zoom')} · ${esc(m.meeting_type||'Regular')}</div>
-        ${m.student_agenda?`<div class="agenda-box"><div class="agenda-lbl">My agenda</div><div class="agenda-txt">${esc(m.student_agenda)}</div></div>`:''}
-        <button class="btn-sm-teal" style="margin-top:${m.student_agenda?'8':'0'}px;width:fit-content;" onclick="goToMeetings()">View in Meetings →</button>
-      </div>
-    </div>`;
-  }).join('') : '';
-
-  // ── Rescheduling ──
-  const reschedulingHtml = rescheduling.length ? rescheduling.map(m=>{
-    const fac = allFaculty.find(f=>f.email===m.faculty_email);
-    return `<div class="card" style="margin-bottom:10px;border-color:var(--amber-b);">
-      <div class="card-hd" style="background:var(--amber-l);">
-        <div>
-          <div class="card-title" style="color:#633806;">Reschedule needed — ${esc(facLabel(fac, m.faculty_email))}</div>
-          <div class="card-sub">Your advisor couldn't find a suitable time. Please propose new slots.</div>
-        </div>
-        <span class="bdg bdg-amber">Action needed</span>
-      </div>
-      <div class="card-body">
-        <button class="btn-sm-teal" onclick="goToMeetings()">View in Meetings →</button>
-      </div>
-    </div>`;
-  }).join('') : '';
-
-  // ── Pending ──
-  const pendingHtml = pending.length ? `<div class="card accent-blue">
-    <div class="card-hd blue-bg">
-      <div><div class="card-title" style="color:#0C447C;">${pending.length} pending request${pending.length>1?'s':''}</div>
-      <div class="card-sub">Waiting for advisor confirmation</div></div>
-      <span class="bdg bdg-blue">Pending</span>
-    </div>
-    ${pending.map(m=>{
+  // ── the meeting that is booked ──
+  const nextHtml = confirmed.length ? `
+    <div class="sh"><h2>${confirmed.length>1?'Your next meetings':'Your next meeting'}</h2>
+      <span class="state ok"><i></i>Confirmed</span></div>
+    ${confirmed.map(m=>{
       const fac = allFaculty.find(f=>f.email===m.faculty_email);
-      const slots = m.proposed_slots?(typeof m.proposed_slots==='string'?JSON.parse(m.proposed_slots):m.proposed_slots):[];
-      const isAdvProposed = m.created_by==='advisor';
-      return `<div style="display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:0.5px solid var(--border);">
-        <div style="width:6px;height:6px;border-radius:50%;flex-shrink:0;background:${isAdvProposed?'var(--amber-b)':'var(--blue-m)'};"></div>
-        <div style="flex:1;">
-          <div style="font-size:13px;font-weight:500;">${esc(facLabel(fac, m.faculty_email))}</div>
-          <div style="font-size:12px;color:var(--text2);margin-top:1px;">
-            ${isAdvProposed?'Advisor proposed new times — action needed':slots.length?`${slots.length} slot${slots.length>1?'s':''} proposed · ${m.meeting_duration||60} min`:'No slots proposed'}
-          </div>
+      const st  = meetingStuTime(m);
+      return `<div class="panel">
+        <div class="ph"><div>
+          <h3>${esc(facLabel(fac, m.faculty_email))}</h3>
+          <div class="sub">${esc(m.meeting_format||'Zoom')} &middot; ${esc(m.meeting_type||'Regular')}${
+            fac && facProgramLabel(fac) ? ' &middot; ' + esc(facProgramLabel(fac)) : ''}</div>
+        </div></div>
+        <div class="pb">
+          <dl class="when">
+            <dt>YOUR TIME</dt><dd>${formatDate(st.date)}${st.time?` &middot; ${st.time} ${esc(tzAbbr(STUDENT_TIMEZONE)||'')}`:''}</dd>
+            ${m.confirmed_start_time?`<dt>THEIR TIME</dt><dd>${
+              st.date!==m.meeting_date?formatShortDate(m.meeting_date)+' &middot; ':''
+            }${m.confirmed_start_time.slice(0,5)} ${esc(tzAbbr(getFacTz(m.faculty_email))||'')}</dd>`:''}
+          </dl>
+          ${m.student_agenda?`<div class="quote"><span class="lbl">What I want to talk about</span>${esc(m.student_agenda)}</div>`:''}
         </div>
-        <span class="bdg ${isAdvProposed?'bdg-amber':'bdg-blue'}">${isAdvProposed?'Action needed':'Awaiting'}</span>
+        <div class="pf"><span class="lbl">${m.meeting_duration||60} minutes</span>
+          <button class="lnk" onclick="goToMeetings()">Open in Meetings &rarr;</button></div>
       </div>`;
-    }).join('')}
-    <div class="card-foot" style="padding:9px 14px;background:var(--surface2);border-top:1px solid var(--border);display:flex;justify-content:flex-end;">
-      <button class="btn-sm-teal" onclick="goToMeetings()">View in Meetings →</button>
-    </div>
-  </div>` : '';
+    }).join('')}` : '';
 
-  // ── Advisor cards ──
+  // ── requests still moving ──
+  // One section for both kinds, because to a student they are one question:
+  // is this with my advisor, or is it back with me? The square says which.
+  const reqRows = rescheduling.map(m=>({
+      m, need:true,
+      note:'Your advisor could not use the times you proposed. Propose new ones.'
+    })).concat(pending.map(m=>{
+      const adv   = m.created_by === 'advisor';
+      const slots = m.proposed_slots ? (typeof m.proposed_slots==='string'?JSON.parse(m.proposed_slots):m.proposed_slots) : [];
+      return { m, need:adv, note: adv
+        ? 'Your advisor proposed times. Pick one.'
+        : (slots.length ? `${slots.length} time${slots.length>1?'s':''} proposed &middot; ${m.meeting_duration||60} min`
+                        : 'No times proposed yet') };
+    }));
+  const pendingHtml = reqRows.length ? `
+    <div class="sh"><h2>Requests in progress</h2>
+      <span class="state ${needsYou?'need':'open'}"><i></i>${needsYou?'Needs you':'With your advisor'}</span></div>
+    ${reqRows.map(r=>{
+      const fac = allFaculty.find(f=>f.email===r.m.faculty_email);
+      return `<div class="att">
+        <span class="mk" style="background:${r.need?'var(--amber)':'var(--accent)'}"></span>
+        <div style="flex:1;min-width:0;">
+          <div class="t">${esc(facLabel(fac, r.m.faculty_email))}</div>
+          <div class="s">${r.note}</div>
+        </div>
+        <button class="lnk go" onclick="goToMeetings()">Meetings &rarr;</button>
+      </div>`;
+    }).join('')}` : '';
+
+  // ── who you can meet ──
+  // Advisors, then the professors teaching you this term, then everyone else.
+  // Meetings still owns the booking itself - the availability load and the slot
+  // picker live there, and two of either would be two to keep in step. This is
+  // the door, not the room.
   const schoolChair = allFaculty.find(f=>f.is_chair && facInProgram(f, s.school));
-  const chairExtra = schoolChair &&
-    schoolChair.email !== s.advisor1_email &&
-    schoolChair.email !== s.advisor2_email ? schoolChair : null;
+  const chairExtra  = schoolChair && schoolChair.email !== s.advisor1_email
+                                  && schoolChair.email !== s.advisor2_email ? schoolChair : null;
   const myAdvisors = [
-    allFaculty.find(f=>f.email===s.advisor1_email),
-    allFaculty.find(f=>f.email===s.advisor2_email),
-    chairExtra,
-  ].filter(Boolean);
-  // const canRequest = profileDone; 
-  // const canRequest = pct > 0;
-  const canRequest = true;
+    [allFaculty.find(f=>f.email===s.advisor1_email), 'Your academic advisor'],
+    [allFaculty.find(f=>f.email===s.advisor2_email), 'Your second advisor'],
+    [chairExtra, 'Chair of your school'],
+  ].filter(x=>x[0]);
 
-  const advCardsHtml = myAdvisors.map(f=>{
-        const isChair = f.is_chair;
-        const initials = (f.name_en||'').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
-        // The strip is offered only when there is something behind it. An
-        // advisor with no profile and no catalogue entry gets the card exactly
-        // as it was before, rather than a control that opens onto nothing.
-        const open    = advOpen === f.email;
-        const summary = advStripSummary(f);
-        const strip   = (advHasProfile(f) || summary) ? `
-          <button class="fp-strip" onclick="advToggle('${esc(f.email)}')">
-            <span class="cv">▶</span>
-            <span>${open ? 'Hide profile' : 'Profile'}</span>
-            ${!open && summary ? `<span class="sum">· ${esc(summary)}</span>` : ''}
-          </button>` : '';
-        return `<div class="ov-adv-card${open ? ' open' : ''}">
-          <div class="ov-adv-hd">
-            <span class="ov-adv-lbl">Advisor</span>
-            ${isChair?`<span class="bdg bdg-teal" style="font-size:10px;">Chair</span>`:''}
-          </div>
-          <div class="ov-adv-body">
-            <div class="ov-adv-av">${initials}</div>
-            <div style="flex:1;min-width:0;">
-              <div class="ov-adv-name">${esc(facLabel(f))}</div>
-              <div class="ov-adv-school">${esc(facProgramLabel(f))}</div>
-            </div>
-            <button class="btn-sm-teal"
-              onclick="goToMeetings();openRequestForm('${f.email}')">
-              Request meeting →
-            </button>
-          </div>
-          ${strip}
-          ${advProfileBody(f)}
-        </div>`;
-      }).join('');
+  const advRows = myAdvisors.map(([f, role])=>{
+    const inits   = (f.name_en||'').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    // An advisor who also teaches you keeps one row, and it says both.
+    const teaches = myCourseTeachers.filter(r=>r.faculty_email===f.email)
+                      .map(r=>esc(r.offering || r.course_id));
+    const open    = advOpen === f.email;
+    const summary = advStripSummary(f);
+    // The strip is offered only when there is something behind it: an advisor
+    // with no profile and no catalogue entry gets the row plain, rather than a
+    // control that opens onto nothing.
+    const strip = (advHasProfile(f) || summary) ? `
+      <button class="fp-strip" onclick="advToggle('${esc(f.email)}')">
+        <span class="cv">&#9654;</span>
+        <span>${open ? 'Hide profile' : 'Profile'}</span>
+        ${!open && summary ? `<span class="sum">&middot; ${esc(summary)}</span>` : ''}
+      </button>` : '';
+    return `<div class="who-wrap${open?' open':''}">
+      <div class="who">
+        <span class="av">${inits}</span>
+        <div style="flex:1;min-width:0;">
+          <div class="n">${esc(facLabel(f))}</div>
+          <div class="r">${role}${facProgramLabel(f)?' &middot; '+esc(facProgramLabel(f)):''}${
+            teaches.length?' &middot; teaches you '+teaches.join(', '):''}</div>
+        </div>
+        <button class="lnk" onclick="goToMeetings();openRequestForm('${esc(f.email)}')">Ask for a meeting &rarr;</button>
+      </div>
+      ${strip}
+      ${advProfileBody(f)}
+    </div>`;
+  }).join('');
 
-  // ── Other professor ──
-  //
-  // Meetings has offered this from the start - a student may request a meeting
-  // with anyone on the faculty, not only an advisor or a chair. Overview did
-  // not say so, and the advisor section disappeared entirely when a student had
-  // no advisor assigned, which is most of a cohort before the assignments are
-  // made. Such a student opened the app and found nothing here at all.
-  //
-  // The booking itself stays on Meetings: that page owns the availability load
-  // and the slot picker, and duplicating either here would be two of them to
-  // keep in step. This is the door, not the room.
-  // ── Course advising ──
-  //
-  // The professor teaching you this term is someone a student has an actual
-  // reason to see, and until now the only route to one was the Other professor
-  // dropdown on Meetings - a list of the whole faculty, in which the person
-  // who set today's assignment is no easier to find than anyone else. These
-  // cards name the course, so the reason for the meeting is on the card.
-  //
-  // Grouped by address: two courses with the same professor are one card with
-  // two lines, not two cards. An advisor who also teaches the student is left
-  // out here, because their own card above already carries a Request button.
-  const advisorEmails = myAdvisors.map(f=>f.email);
+  // Two courses with the same professor are one row with both course codes, not
+  // two rows. An advisor who also teaches you is left out: their row above
+  // already carries the same button.
+  const advisorEmails = myAdvisors.map(([f])=>f.email);
   const byTeacher = {};
   myCourseTeachers.forEach(r=>{
     if(!r.faculty_email || advisorEmails.includes(r.faculty_email)) return;
     (byTeacher[r.faculty_email] = byTeacher[r.faculty_email] || []).push(r);
   });
-  const courseCardsHtml = Object.entries(byTeacher).map(([email, rows])=>{
-    const f = allFaculty.find(x=>x.email===email);
-    // No faculty_profiles row means no availability and nothing to request
-    // against - an external lecturer, most often. Named, not offered.
+  const courseRows = Object.entries(byTeacher).map(([email, rows])=>{
+    const f       = allFaculty.find(x=>x.email===email);
     const label   = facLabel(f, email);
     const inits   = (f?.name_en||label||'').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
-    const courses = rows.map(r=>esc(r.offering || r.course_id)).join(' · ');
-    return `<div class="ov-adv-card">
-      <div class="ov-adv-hd">
-        <span class="ov-adv-lbl">Course advising</span>
+    const courses = rows.map(r=>esc(r.offering || r.course_id)).join(' &middot; ');
+    return `<div class="who">
+      <span class="av">${inits}</span>
+      <div style="flex:1;min-width:0;">
+        <div class="n">${esc(label)}</div>
+        <div class="r">Teaches you ${courses} this term</div>
       </div>
-      <div class="ov-adv-body">
-        <div class="ov-adv-av">${inits}</div>
-        <div style="flex:1;min-width:0;">
-          <div class="ov-adv-name">${esc(label)}</div>
-          <div class="ov-adv-school">${courses}${f?` · ${esc(facProgramLabel(f))}`:''}</div>
-        </div>
-        ${f ? `<button class="btn-sm-teal" onclick="ovRequestOther('${esc(email)}')">Request meeting →</button>`
-            : `<span style="font-size:11px;color:var(--text3);font-style:italic;">Not on Telos</span>`}
-      </div>
+      ${f ? `<button class="lnk" onclick="ovRequestOther('${esc(email)}')">Ask for a meeting &rarr;</button>`
+          : `<span class="lbl">Not on Telos</span>`}
     </div>`;
   }).join('');
 
   const shownEmails  = advisorEmails.concat(Object.keys(byTeacher));
   const otherFaculty = allFaculty.filter(f=>!shownEmails.includes(f.email));
-  const otherCardHtml = otherFaculty.length ? `
-    <div class="ov-adv-card" style="border-style:dashed;">
-      <div class="ov-adv-hd">
-        <span class="ov-adv-lbl">Other professor</span>
+  const otherRow = otherFaculty.length ? `
+    <div class="who">
+      <span class="av" style="background:var(--surface2);color:var(--text3);">+</span>
+      <div style="flex:1;min-width:0;">
+        <div class="n" style="font-weight:400;color:#444444;">Anyone else on the faculty</div>
+        <div class="r">Choose a professor and propose a time</div>
       </div>
-      <div class="ov-adv-body">
-        <div class="ov-adv-av" style="background:var(--surface2);border:1px dashed var(--border-em);color:var(--text3);">+</div>
-        <div style="flex:0 1 auto;min-width:0;">
-          <div class="ov-adv-name" style="color:var(--text2);">Request from any professor</div>
-          <div class="ov-adv-school">Your course instructors, or anyone else you need to see</div>
-        </div>
-        <select class="fsel" onchange="ovRequestOther(this.value)">
-          <option value="">Choose…</option>
-          ${otherFaculty.map(f=>`<option value="${esc(f.email)}">${esc(facLabel(f))} · ${esc(facProgramLabel(f))}</option>`).join('')}
-        </select>
-      </div>
+      <select class="fsel" onchange="ovRequestOther(this.value)">
+        <option value="">Choose&hellip;</option>
+        ${otherFaculty.map(f=>`<option value="${esc(f.email)}">${esc(facLabel(f))} &middot; ${esc(facProgramLabel(f))}</option>`).join('')}
+      </select>
     </div>` : '';
 
-  // Three groups, each labelled, each dropped when it is empty. The last label
-  // changes because "Someone else" only means anything after a list of someones.
-  const anyAbove = !!(advCardsHtml || courseCardsHtml);
-  const advHtml = (advCardsHtml || courseCardsHtml || otherCardHtml) ? `
-    <div style="margin-bottom:10px;">
-      ${advCardsHtml    ? `<div class="ov-adv-section-lbl">Your advisors</div>${advCardsHtml}` : ''}
-      ${courseCardsHtml ? `<div class="ov-adv-section-lbl">Course advising</div>${courseCardsHtml}` : ''}
-      ${otherCardHtml   ? `<div class="ov-adv-section-lbl">${anyAbove ? 'Someone else' : 'Meet a professor'}</div>${otherCardHtml}` : ''}
-    </div>` : '';
+  const whoCount = myAdvisors.length + Object.keys(byTeacher).length;
+  const advHtml = (advRows || courseRows || otherRow) ? `
+    <div class="sh"><h2>Who you can meet</h2>${whoCount?`<span class="lbl">${whoCount}</span>`:''}</div>
+    ${advRows}${courseRows}${otherRow}` : '';
 
-  // ── Recent history ──
-  const recent = allMeetings.filter(m=>m.status==='completed').slice(0,3);
+  // ── what has already happened ──
+  const done3  = allMeetings.filter(m=>m.status==='completed');
+  const recent = done3.slice(0,3);
   const histHtml = recent.length ? `
-    <div class="card">
-      <div class="card-hd"><div class="card-title">Recent meetings</div></div>
-      <div class="card-body" style="padding:10px 16px;">
-        <div class="meeting-stack">
-          ${recent.map(m=>{
-            const fac = allFaculty.find(f=>f.email===m.faculty_email);
-            return `<div class="hist-card" onclick="openMeetingHistoryFromOverview(${m.id})" style="cursor:pointer;">
-              <div class="hist-card-sum">
-                <div class="hist-date-badge">
-                  <div class="hist-date-mon">${new Date(meetingStuTime(m).date+'T00:00:00').toLocaleDateString('en-US',{month:'short'})}</div>
-                  <div class="hist-date-day">${new Date(meetingStuTime(m).date+'T00:00:00').getDate()}</div>
-                </div>
-                <div class="hist-main">
-                  <div class="hist-main-title">${esc(facLabel(fac, m.faculty_email))} · ${esc(m.meeting_format||'Zoom')} · Completed</div>
-                  <div class="hist-main-sub">${esc(m.meeting_type||'Regular')} · ${new Date(meetingStuTime(m).date+'T00:00:00').toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}</div>
-                </div>
-                <div class="hist-chevron">→</div>
-              </div>
-            </div>`;
-          }).join('')}
+    <div class="sh"><h2>Meetings you have had</h2>
+      <span class="lbl">${done3.length} in all</span></div>
+    ${recent.map(m=>{
+      const fac = allFaculty.find(f=>f.email===m.faculty_email);
+      const d   = new Date(meetingStuTime(m).date+'T00:00:00');
+      return `<div class="past">
+        <span class="d">${d.toLocaleDateString('en-US',{day:'numeric',month:'short'})}</span>
+        <div style="flex:1;min-width:0;">
+          <div class="n">${esc(facLabel(fac, m.faculty_email))}</div>
+          <div class="m">${esc(m.meeting_type||'Regular')} &middot; ${esc(m.meeting_format||'Zoom')}${
+            m.student_log?.reflection ? ' &middot; you wrote a reflection' : ''}</div>
         </div>
-      </div>
-      <div class="card-foot" style="padding:9px 14px;background:var(--surface2);border-top:1px solid var(--border);display:flex;justify-content:flex-end;">
-        <button class="btn-sm-teal" onclick="goToMeetings()">View in Meetings →</button>
-      </div>
-    </div>` : '';
+        <button class="lnk" onclick="openMeetingHistoryFromOverview(${m.id})">Open &rarr;</button>
+      </div>`;
+    }).join('')}
+    ${done3.length>recent.length?`<div style="padding:14px 2px 0;"><button class="lnk" onclick="goToMeetings()">All meetings in Meetings &rarr;</button></div>`:''}` : '';
 
   document.getElementById('page-overview').innerHTML =
-    welcomeHtml + statHtml + gsHtml + ovReqHtml + nextHtml + reschedulingHtml + pendingHtml + advHtml + histHtml;
+    welcomeHtml + figHtml + gsHtml + ovReqHtml + nextHtml + pendingHtml + advHtml + histHtml;
 }
 
 // ── GRADUATION REQUIREMENTS ──
@@ -2377,53 +2893,49 @@ function reqSummaryOrCompute(){
   };
 }
 
+// Where the degree stands, on Home. A section rather than a card: the heading
+// carries the total the degree asks for, the figure carries what is earned, and
+// the bar carries the rest. "Not yet eligible" is gone - it told a first-year
+// nothing except that they had not graduated. What is useful is how much is
+// still unplanned, which is what the state now says.
 function buildOverviewReqCard(){
   if(!reqItems.length) return '';
-  const s = reqSummaryOrCompute();
-  const req = Number(s.credits_required) || 0;
-  const pct = req ? Math.min(100, Math.round(Number(s.credits_earned)/req*100)) : 0;
-  const planPct = req ? Math.min(100-pct, Math.round(Number(s.credits_planned)/req*100)) : 0;
+  const s         = reqSummaryOrCompute();
+  const req       = Number(s.credits_required)  || 0;
+  const earned    = Number(s.credits_earned)    || 0;
+  const planned   = Number(s.credits_planned)   || 0;
+  const unplanned = Number(s.credits_unplanned) || 0;
+  const pct       = req ? Math.min(100, Math.round(earned/req*100)) : 0;
+  const planPct   = req ? Math.min(100-pct, Math.round(planned/req*100)) : 0;
 
   if(s.is_eligible){
-    return `<div class="ovreq ok">
-      <div class="ovreq-top">
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#185FA5" stroke-width="1.6"><circle cx="9" cy="9" r="7.2"/><polyline points="5.5,9 8,11.5 12.5,6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div style="flex:1;">
-          <div style="font-size:15px;font-weight:600;color:#085041;">All graduation requirements met</div>
-          <div style="font-size:13px;color:var(--teal);margin-top:1px;">${s.credits_earned} / ${s.credits_required} credits</div>
-        </div>
-        <span class="bdg bdg-teal">Eligible</span>
-      </div>
-      <button class="btn-sm-teal" onclick="goToRequirements()">Open checklist →</button>
-    </div>`;
+    return `<div class="sh"><h2>Graduation requirements</h2><span class="state ok"><i></i>All met</span></div>
+      <div style="padding:18px 0 30px;">
+        <div class="count"><b>${earned}</b><span>of ${req} credits earned</span></div>
+        <div class="pbar"><i style="width:100%"></i></div>
+        <div style="margin-top:18px;"><button class="btn-fill" onclick="goToRequirements()">Open the checklist</button></div>
+      </div>`;
   }
 
-  // The plan is the useful thing to surface here. A zero-credit requirement
-  // only becomes the headline once the credits are finished.
-  const creditsMet  = s.credits_earned >= s.credits_required && s.credits_required > 0;
+  // A zero-credit requirement only becomes the headline once the credits
+  // themselves are finished; until then the credits are the thing to say.
+  const creditsMet  = earned >= req && req > 0;
   const outstanding = creditsMet
     ? reqTop().find(r => reqCredits(r).need === 0 && r.is_required && !reqCredits(r).done)
     : null;
   const flag = outstanding
-    ? `<span style="font-size:13px;color:var(--amber);">${esc(outstanding.label.replace(/^Complete (your |the )?/,''))} still outstanding</span>`
-    : `<span style="font-size:13px;color:var(--blue);">${s.credits_planned} planned · ${s.credits_unplanned} not yet planned</span>`;
-  // (unplanned is now the sum of each requirement's own shortfall)
+    ? `<span class="state need"><i></i>${esc(outstanding.label.replace(/^Complete (your |the )?/,''))} still to do</span>`
+    : unplanned > 0
+      ? `<span class="state need"><i></i>${unplanned} still to plan</span>`
+      : `<span class="state open"><i></i>All of it planned</span>`;
 
-  return `<div class="ovreq">
-    <div class="ovreq-top">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round"><path d="M5.5 3.5h7M5.5 8h7M5.5 12.5h7"/><path d="M2.5 3.5l1 1 1.5-1.8M2.5 8l1 1 1.5-1.8"/></svg>
-      <span class="ovreq-ttl">Graduation requirements</span>
-      <span class="bdg bdg-amber">Not yet eligible</span>
-    </div>
-    <div style="display:flex;align-items:baseline;gap:5px;margin-bottom:7px;">
-      <span style="font-size:27px;font-weight:600;line-height:1;">${s.credits_earned}</span>
-      <span style="font-size:14px;color:var(--text3);">/ ${s.credits_required} credits</span>
-      <span style="margin-left:auto;">${flag}</span>
-    </div>
-    <div class="req-bar" style="height:7px;margin-bottom:10px;">
-      <span style="width:${pct}%;"></span><em style="width:${planPct}%;"></em></div>
-    <button class="btn-sm-teal" onclick="goToRequirements()">Open checklist →</button>
-  </div>`;
+  return `<div class="sh"><h2>Graduation requirements</h2><span class="lbl">${req} credits for your degree</span></div>
+    <div style="padding:18px 0 30px;">
+      <div class="count"><b>${earned}</b><span>credits earned</span><span style="margin-left:auto;">${flag}</span></div>
+      <div class="pbar"><i style="width:${pct}%"></i><u style="width:${planPct}%"></u></div>
+      <div class="key"><span><i></i>Earned ${earned}</span><span><i class="p"></i>Planned ${planned}</span><span><i class="o"></i>Not yet planned ${unplanned}</span></div>
+      <div style="margin-top:18px;"><button class="btn-fill" onclick="goToRequirements()">Open the checklist</button></div>
+    </div>`;
 }
 
 function goToRequirements(){
@@ -2495,7 +3007,7 @@ function reqBindDrag(){
 function renderRequirements(){
   const el = document.getElementById('page-requirements');
   if(!reqItems.length){
-    el.innerHTML = `<div class="card"><div class="card-body">
+    el.innerHTML = `<div class="pg-band"><h1>Requirements</h1><p>Everything your degree asks of you, and where you stand on each of it. Tick off what you have finished and plan what is left, so your advisor can go through it with you.</p></div><div class="card"><div class="card-body">
       <div style="font-size:17px;font-weight:600;margin-bottom:4px;">Requirements are not available yet</div>
       <div style="font-size:14px;color:var(--text2);line-height:1.55;">Your checklist could not be loaded. This usually means your cohort or catalog year is missing from your student record. Please contact the program office.</div>
     </div></div>`;
@@ -2526,7 +3038,8 @@ function renderRequirements(){
       <div class="req-hero-top">
         <span class="req-hero-ttl">Progress toward graduation</span>
         <span class="bdg bdg-blue">${esc(first.cohort||'')}${first.major1?' · '+esc(shortMajor(first.major1)):''}</span>
-        <span class="bdg ${s.is_eligible?'bdg-teal':'bdg-amber'}" style="margin-left:auto;">${s.is_eligible?'Eligible':'Not yet eligible'}</span>
+        <span class="bdg ${s.is_eligible?'bdg-green':s.credits_unplanned?'bdg-amber':'bdg-blue'}" style="margin-left:auto;">${
+          s.is_eligible ? 'All met' : s.credits_unplanned ? s.credits_unplanned + ' still to plan' : 'All of it planned'}</span>
       </div>
       <div class="req-intro">Requirements come from the OAA Academic Catalog for your entering cohort. Add the courses you have taken and the ones you plan to take, then tick each one off as you complete it.</div>
       <div class="req-cred">
@@ -2572,7 +3085,7 @@ function renderRequirements(){
     <td class="req-num plan">${s.credits_planned||''}</td>
     <td class="req-num last ${s.credits_unplanned?'short':''}">${s.credits_unplanned||''}</td></tr>`;
 
-  el.innerHTML = hero + pathPanelHtml() + `<div class="req-wrap"><table class="req-tbl">
+  el.innerHTML = `<div class="pg-band"><h1>Requirements</h1><p>Everything your degree asks of you, and where you stand on each of it. Tick off what you have finished and plan what is left, so your advisor can go through it with you.</p></div>` + hero + pathPanelHtml() + `<div class="req-wrap"><table class="req-tbl">
       <colgroup>
         <col style="width:38px;"><col>
         <col style="width:78px;"><col style="width:70px;"><col style="width:58px;">
@@ -3200,7 +3713,7 @@ function stuMsgAnchor(n){
 
 function stuMsgRow(n){
   const a = stuMsgAuthor(n);
-  const mine = n.author_email === (supabaseUser?.user?.email || '');
+  const mine = String(n.author_email || '').toLowerCase() === (authUser?.email || '');
   const anc = stuMsgAnchor(n);
   return `<div class="req-note-row">
     <div class="req-note-av ${a.advisor?'adv':''}">${esc(a.initials)}</div>
@@ -3483,13 +3996,7 @@ function applyDeepLink(){
 function renderMessages(){
   const el = document.getElementById('page-messages');
   if(!el) return;
-  el.innerHTML = `
-    <div style="margin-bottom:14px;">
-      <div style="font-size:22px;font-weight:600;letter-spacing:-.01em;">Messages</div>
-      <div style="font-size:14px;color:var(--text2);line-height:1.55;margin-top:3px;max-width:64ch;">
-        One thread with your advisors. A message about a requirement or a profile answer
-        also appears under it, so you can pick up where you left off.</div>
-    </div>` + stuMsgPane();
+  el.innerHTML = `<div class="pg-band"><h1>Messages</h1><p>One thread with your advisors. A note about a requirement or a profile answer appears here too, so you can pick up where you left off.</p></div>` + stuMsgPane();
 }
 
 // An advisor has written since the student last opened the tab.
@@ -3516,9 +4023,9 @@ async function stuPostMsg(){
       student_id: studentData.id, body,
       item_id: reqMsgAbout?.kind==='item' ? Number(reqMsgAbout.key) : null,
       profile_key: reqMsgAbout?.kind==='profile' ? reqMsgAbout.key : null,
-      // the trigger overwrites author and visibility from the token; sent so
+      // the gateway overwrites author and visibility from the sign-in; sent so
       // the insert is well-formed even if a policy shape changes
-      author_email: supabaseUser?.user?.email || '', author_role: 'student',
+      author_email: authUser?.email || '', author_role: 'student',
     });
     reqNotes = reqNotes.concat(rows || []);
     reqMsgDraft = '';
@@ -3545,7 +4052,7 @@ function reqThreadHtml(r){
 
   const posts = list.map(n => {
     const a = reqNoteAuthor(n);
-    const mine = n.author_email === (supabaseUser?.user?.email || '');
+    const mine = String(n.author_email || '').toLowerCase() === (authUser?.email || '');
     return `<div class="req-note-row">
       <div class="req-note-av ${a.advisor?'adv':''}">${esc(a.initials)}</div>
       <div class="req-note-body">
@@ -3601,9 +4108,9 @@ async function reqPostNote(itemId){
   try{
     const rows = await sbInsert(TBL_REQ_NOTE, {
       student_id: studentData.id, item_id: itemId, body,
-      // the trigger overwrites both from the signed-in token; sent so the
+      // the gateway overwrites both from the sign-in; sent so the
       // insert is well-formed even if a policy shape changes
-      author_email: supabaseUser?.user?.email || '', author_role: 'student',
+      author_email: authUser?.email || '', author_role: 'student',
     });
     reqNotes = reqNotes.concat(rows || []);
     delete reqDraft[itemId];
@@ -3882,7 +4389,7 @@ function renderProfile(){
 
     return `<div class="sec-card ${cardCls}" id="sec-${f.key}">
       <div class="sc-hd ${hdrCls}">
-        <div class="step-dot ${dotCls}" style="width:22px;height:22px;font-size:11px;">${filled?'✓':i+1}</div>
+        <div class="step-dot ${dotCls}" style="width:22px;height:22px;font-size:12px;">${filled?'✓':i+1}</div>
         <div class="sc-title">${esc(f.label)}</div>
         <span class="sc-theory">${esc(f.theory)}</span>
         <span class="sc-badge ${badgeCls}">${badgeTxt}</span>
@@ -3905,6 +4412,7 @@ function renderProfile(){
   }).join('');
 
   document.getElementById('page-profile').innerHTML=`
+    <div class="pg-band"><h1>Profile</h1><p>What you tell your advisor about yourself: where you are heading, what interests you, what you are good at. You can change any of it at any time.</p></div>
     ${progressHtml}
     <div class="profile-layout">
       <div>
@@ -4129,7 +4637,7 @@ function renderMeetings(){
         const lbl=isChair&&!isAdv1&&!isAdv2?'Program Chair':'Advisor';
         const looked=!!availMap[f.email];
         const hasSlots=(availMap[f.email]||[]).length>0;
-        const chairPill=isChair&&isAdv1?'<span class="bdg bdg-blue" style="font-size:9px;">Chair</span>':'';
+        const chairPill=isChair&&isAdv1?'<span class="bdg bdg-blue" style="font-size:12px;">Chair</span>':'';
         return `<div class="adv-card ${i===0?'primary-card':''}">
           <div class="adv-hd">
             <span class="adv-lbl">${lbl}</span>
@@ -4161,7 +4669,7 @@ const upcomingHtml = confirmed.length ? `
         return `<div class="card accent-teal" style="margin-bottom:0;">
           <div class="card-hd teal-bg">
             <div>
-              <div class="card-title" style="color:#085041;">${esc(facLabel(fac, m.faculty_email))}</div>
+              <div class="card-title" style="color:#0F4D86;">${esc(facLabel(fac, m.faculty_email))}</div>
               <div class="card-sub">${formatDate(meetingStuTime(m).date)}${m.confirmed_start_time?` · ${meetingStuTime(m).time} <span class="tz-pill">${tzAbbr(STUDENT_TIMEZONE)}</span> <span style="color:var(--text3);">(${meetingStuTime(m).date!==m.meeting_date?formatShortDate(m.meeting_date)+' · ':''}${m.confirmed_start_time.slice(0,5)} <span class="tz-pill">${tzAbbr(getFacTz(m.faculty_email))}</span>)</span>`:''} · ${esc(m.meeting_format||'Zoom')} · ${esc(m.meeting_type||'Regular')}</div>
             </div>
             <span class="bdg bdg-teal">Confirmed</span>
@@ -4194,14 +4702,30 @@ const upcomingHtml = confirmed.length ? `
                   onclick="saveAgenda(${m.id})">Save agenda</button>
               </div>
             </div>
-            <div style="display:flex;justify-content:flex-end;margin-top:6px;">
-              <button class="btn-sm-out" 
+            <div id="mtg-actions-${m.id}" style="display:flex;justify-content:flex-end;gap:7px;margin-top:6px;">
+              <button class="btn-sm-out"
                 onclick="requestRescheduleConfirmed(${m.id})">
                 Request reschedule
               </button>
+              <button class="btn-sm-out" style="color:var(--red);border-color:var(--red-l);"
+                onclick="openCancelAsk(${m.id})">
+                Ask to cancel
+              </button>
+            </div>
+            <div id="mtg-cancel-${m.id}" style="display:none;margin-top:8px;background:var(--surface2);border-radius:var(--r);padding:12px 14px;">
+              <div style="font-size:13px;color:var(--text2);line-height:1.55;margin-bottom:8px;">
+                Let ${esc(facLabel(allFaculty.find(f=>f.email===m.faculty_email), m.faculty_email))} know why you cannot make it.
+                Your note is emailed to them, and the meeting is taken off both schedules.
+              </div>
+              <textarea id="mtg-cancel-note-${m.id}" rows="3" maxlength="1000" style="width:100%;box-sizing:border-box;"
+                placeholder="I am sorry, something has come up and I will not be able to make our meeting."></textarea>
+              <div style="display:flex;justify-content:flex-end;gap:7px;margin-top:8px;">
+                <button class="btn-sm-out" onclick="closeCancelAsk(${m.id})">Keep the meeting</button>
+                <button class="btn-sm-teal" id="mtg-cancel-send-${m.id}" onclick="sendCancelAsk(${m.id})">Send to my advisor</button>
+              </div>
             </div>
             ${m.meeting_link?`<div style="margin-top:10px;display:flex;align-items:center;gap:8px;background:var(--surface2);border-radius:var(--r);padding:8px 12px;">
-              <div style="width:28px;height:28px;background:#2D8CFF;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <div style="width:28px;height:28px;background:#2D8CFF;border-radius:0;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                 <svg width="14" height="14" viewBox="0 0 20 20" fill="white"><path d="M3 7h10a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm11 2.5 4-2.5v6l-4-2.5V9.5z"/></svg>
               </div>
               <a href="${esc(m.meeting_link)}" target="_blank" style="font-size:13px;color:var(--blue);">Join Zoom meeting</a>
@@ -4218,12 +4742,12 @@ const upcomingHtml = confirmed.length ? `
 const reschedulingHtml = rescheduling.length ? rescheduling.map(m=>{
   const fac=allFaculty.find(f=>f.email===m.faculty_email);
   return `<div class="card" style="margin-bottom:0;border-color:var(--amber-b);">
-    <div class="card-hd" style="background:var(--amber-l);">
+    <div class="card-hd">
       <div>
-        <div class="card-title" style="color:#633806;">Reschedule needed — ${esc(facLabel(fac, m.faculty_email))}</div>
+        <div class="card-title" style="color:#8A3A0A;">Reschedule needed — ${esc(facLabel(fac, m.faculty_email))}</div>
         <div class="card-sub">Your advisor couldn't find a suitable time. Please propose new slots.</div>
       </div>
-      <span class="bdg bdg-amber">Action needed</span>
+      <span class="bdg bdg-amber">Needs you</span>
     </div>
     <div class="card-body">
       <button class="btn-sm-teal" onclick="openRescheduleRequest(${m.id})">Propose new time →</button>
@@ -4238,18 +4762,18 @@ const reschedulingHtml2 = rescheduling.length ? `
       ${rescheduling.map(m=>{
         const fac=allFaculty.find(f=>f.email===m.faculty_email);
         return `<div class="card" style="margin-bottom:0;border-color:var(--amber-b);">
-          <div class="card-hd" style="background:var(--amber-l);">
+          <div class="card-hd">
             <div>
-              <div class="card-title" style="color:#633806;">${esc(facLabel(fac, m.faculty_email))}</div>
+              <div class="card-title" style="color:#8A3A0A;">${esc(facLabel(fac, m.faculty_email))}</div>
               <div class="card-sub">Advisor couldn't find a suitable time · ${esc(m.meeting_format||'Zoom')} · ${m.meeting_duration||60} min</div>
             </div>
-            <span class="bdg bdg-amber">Action needed</span>
+            <span class="bdg bdg-amber">Needs you</span>
           </div>
           <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
             ${m.student_agenda?`
               <div style="background:var(--blue-l);border-left:3px solid var(--blue-m);border-radius:0 var(--r) var(--r) 0;padding:9px 12px;">
-                <div style="font-size:11px;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px;">My original agenda</div>
-                <div style="font-size:13px;color:#0C447C;line-height:1.55;">${esc(m.student_agenda)}</div>
+                <div style="font-size:12px;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px;">My original agenda</div>
+                <div style="font-size:13px;color:#0F4D86;line-height:1.55;">${esc(m.student_agenda)}</div>
               </div>`:''}
             <div style="font-size:13px;color:var(--text2);">Please propose new available times for this meeting.</div>
             <div style="display:flex;gap:7px;">
@@ -4285,7 +4809,7 @@ const pendingHtml = pending.length ? `
             <div style="width:5px;height:5px;border-radius:50%;background:var(--blue);flex-shrink:0;"></div>
             <div style="flex:1;">
               <div class="spop-tz" style="text-align:left;">
-                <div class="spop-tz-line" style="justify-content:flex-start;font-size:12px;font-weight:500;color:#0C447C;">
+                <div class="spop-tz-line" style="justify-content:flex-start;font-size:12px;font-weight:500;color:#0F4D86;">
                   <span class="tz-pill">${tzAbbr(STUDENT_TIMEZONE)||'local'}</span>
                   ${esc(sl.dateStr?formatShortDate(sl.dateStr):(sl.dateLabel||''))} · ${esc(sl.start)}–${esc(sl.end)}
                 </div>
@@ -4313,7 +4837,7 @@ const pendingHtml = pending.length ? `
             return `
           <div style="padding:9px 11px;border:1px solid var(--teal-b);border-radius:var(--r);background:var(--teal-l);margin-bottom:6px;">
             <div class="spop-tz" style="text-align:left;">
-              <div class="spop-tz-line" style="justify-content:flex-start;font-size:12px;font-weight:600;color:#085041;">
+              <div class="spop-tz-line" style="justify-content:flex-start;font-size:12px;font-weight:600;color:#0F4D86;">
                 <span class="tz-pill">${tzAbbr(STUDENT_TIMEZONE)||'local'}</span>
                 ${formatShortDate(mine.date||sl.dateStr)} · ${mine.time||sl.start}–${mineEnd.time||sl.end}
               </div>
@@ -4323,7 +4847,7 @@ const pendingHtml = pending.length ? `
               </div>`:''}
             </div>
             ${opts.length?`
-              <div style="font-size:11px;font-weight:600;color:var(--teal);text-transform:uppercase;letter-spacing:.04em;margin:8px 0 5px;">
+              <div style="font-size:12px;font-weight:600;color:var(--teal);text-transform:uppercase;letter-spacing:.04em;margin:8px 0 5px;">
                 Start time · ${sl.duration} min
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:5px;">
@@ -4342,8 +4866,8 @@ const pendingHtml = pending.length ? `
 
         const accentColor=isAdvProposed?'var(--teal-b)':'var(--blue-b)';
         const hdrBg=isAdvProposed?'var(--teal-l)':'var(--blue-l)';
-        const titleColor=isAdvProposed?'#085041':'#0C447C';
-        const badge=isAdvProposed?'<span class="bdg bdg-teal">Action needed</span>':'<span class="bdg bdg-blue">Awaiting confirmation</span>';
+        const titleColor=isAdvProposed?'#0F4D86':'#0F4D86';
+        const badge=isAdvProposed?'<span class="bdg bdg-amber">Needs you</span>':'<span class="bdg bdg-blue">With your advisor</span>';
 
         return `<div class="card" style="margin-bottom:0;border-color:${accentColor};">
           <div class="card-hd" style="background:${hdrBg};">
@@ -4356,12 +4880,12 @@ const pendingHtml = pending.length ? `
           <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
             ${m.student_agenda?`
               <div style="background:var(--blue-l);border-left:3px solid var(--blue-m);border-radius:0 var(--r) var(--r) 0;padding:9px 12px;">
-                <div style="font-size:11px;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px;">My agenda</div>
-                <div style="font-size:13px;color:#0C447C;line-height:1.55;">${esc(m.student_agenda)}</div>
+                <div style="font-size:12px;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px;">My agenda</div>
+                <div style="font-size:13px;color:#0F4D86;line-height:1.55;">${esc(m.student_agenda)}</div>
               </div>`:''}
             ${isAdvProposed?advSlotHtml:`
               <div>
-                <div style="font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px;">My proposed slots</div>
+                <div style="font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px;">My proposed slots</div>
                 ${mySlotHtml}
               </div>`}
             <div style="display:flex;gap:7px;flex-wrap:wrap;">
@@ -4378,18 +4902,14 @@ const pendingHtml = pending.length ? `
             </div>
             ${m.id===justRequestedId
               ? `<div style="background:var(--accent-l);border:1px solid var(--accent-b);
-                   border-radius:var(--r);padding:11px 13px;display:flex;align-items:center;
-                   gap:11px;flex-wrap:wrap;">
-                  <div style="flex:1;min-width:180px;font-size:13px;color:var(--teal);line-height:1.5;">
+                   border-radius:var(--r);padding:11px 13px;font-size:13px;color:var(--teal);line-height:1.5;">
                     ${justReleasedConfirmed
-                      ? '<b>The old time is released.</b> Your advisor may still have it blocked out — Telos does not email them about a change like this, so please send a line.'
-                      : '<b>Request submitted.</b> Your advisor sees it next time they open Telos. A short email makes sure they know today.'}</div>
-                  <a class="btn-sm-teal" style="text-decoration:none;display:inline-flex;align-items:center;"
-                    href="${requestMailto(m)}">✉ Email my advisor</a>
+                      ? '<b>The old time is released.</b> Your advisor has been emailed that you need a new time, with the times you proposed.'
+                      : '<b>Request submitted.</b> Your advisor has been emailed about it.'}
                 </div>`
               : `<div style="font-size:12px;color:var(--text3);line-height:1.5;">
-                  Your advisor is notified in Telos. If you have been waiting a while,
-                  emailing them directly is the surest way to be seen.
+                  Your advisor was emailed when you sent this. If you have been waiting a while,
+                  a direct email is the surest way to be seen.
                 </div>`}
           </div>
         </div>`;
@@ -4567,12 +5087,9 @@ return `
 ` : '';
 
 el.innerHTML=`
-  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px;">
-    <div>
-      <div style="font-size:20px;font-weight:600;letter-spacing:-0.02em;">Meetings</div>
-      <div style="font-size:13px;color:var(--text2);margin-top:2px;">Your advising team and meeting schedule.</div>
-    </div>
-    <button class="btn-teal" onclick="openRequestForm(null)">+ Request meeting</button>
+  <div class="pg-band"><h1>Meetings</h1><p>Ask for a meeting, see what is confirmed, and write down what you took from the ones you have had.</p></div>
+  <div style="display:flex;justify-content:flex-end;margin:-14px 0 18px;">
+    <button class="btn-teal" onclick="openRequestForm(null)">Ask for a meeting</button>
   </div>
 
   ${advisorCardsHtml}
@@ -4985,7 +5502,7 @@ function buildOtherCard(){
     const selectedCard=f?`<div class="adv-card" style="border-color:var(--teal-b);animation:slideIn .2s ease;">
       <div class="adv-hd">
         <span class="adv-lbl">Other professor</span>
-        <button onclick="clearOtherFaculty()" style="font-size:10px;color:var(--text3);border:none;background:none;cursor:pointer;">× Clear</button>
+        <button onclick="clearOtherFaculty()" style="font-size:12px;color:var(--text3);border:none;background:none;cursor:pointer;">× Clear</button>
       </div>
       <div class="adv-body">
         <div class="adv-av" style="background:var(--amber-l);color:var(--amber-d);">${initials(f.name_en)}</div>
@@ -5007,10 +5524,10 @@ function buildOtherCard(){
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="var(--text3)" stroke-width="1.5" stroke-linecap="round"><line x1="8" y1="3" x2="8" y2="13"/><line x1="3" y1="8" x2="13" y2="8"/></svg>
         </div>
         <div class="adv-name" style="color:var(--text2);font-size:12px;">Select professor</div>
-        ${remainingOthers.length?`<select class="fsel" onchange="selectOtherFaculty(this.value)" onclick="event.stopPropagation()" style="font-size:11px;">
+        ${remainingOthers.length?`<select class="fsel" onchange="selectOtherFaculty(this.value)" onclick="event.stopPropagation()" style="font-size:12px;">
           <option value="">Choose…</option>
           ${remainingOthers.map(o=>`<option value="${o.email}">${esc(facLabel(o))} · ${esc(facProgramLabel(o))}</option>`).join('')}
-        </select>`:`<div style="font-size:11px;color:var(--text3);font-style:italic;">No more professors</div>`}
+        </select>`:`<div style="font-size:12px;color:var(--text3);font-style:italic;">No more professors</div>`}
       </div>
     </div>`;
     return selectedCard+plusCard;
@@ -5163,12 +5680,12 @@ function buildRequestForm(){
                           <div class="spop-tz">
                 <div class="spop-tz-line">
                   <span class="tz-pill">${tzAbbr(stuTz)||'local'}</span>
-                  ${stuDateChanged ? `<span style="font-size:11px;color:var(--text2);margin-right:2px;">${formatShortDate(stuConverted.date)} ·</span>` : ''}
+                  ${stuDateChanged ? `<span style="font-size:12px;color:var(--text2);margin-right:2px;">${formatShortDate(stuConverted.date)} ·</span>` : ''}
                   ${stuConverted.time||o.start}–${stuEndConverted.time||o.end}
                 </div>
                 ${slotFacTz&&slotFacTz!==stuTz?`<div class="spop-tz-line">
                   <span class="tz-pill">${tzAbbr(slotFacTz)}</span>
-                  ${facDateChanged ? `<span style="font-size:11px;color:var(--text2);margin-right:2px;">${formatShortDate(sl.facDateStr)} ·</span>` : ''}
+                  ${facDateChanged ? `<span style="font-size:12px;color:var(--text2);margin-right:2px;">${formatShortDate(sl.facDateStr)} ·</span>` : ''}
                   ${o.start}–${o.end}
                 </div>`:''}
               </div>
@@ -5251,18 +5768,18 @@ function buildRequestForm(){
     const facIdx=myFaculty.findIndex(f=>f.email===selectedFacultyEmail);
     const avBg=facIdx===0?'var(--teal-l)':facIdx===1?'var(--blue-l)':'var(--amber-l)';
     const avColor=facIdx===0?'var(--teal)':facIdx===1?'var(--blue)':'var(--amber-d)';
-    const chairBadge=fac?.is_chair?`<span class="bdg bdg-blue" style="font-size:9px;">Chair</span>`:'';
+    const chairBadge=fac?.is_chair?`<span class="bdg bdg-blue" style="font-size:12px;">Chair</span>`:'';
     // The form is reached for anyone on the faculty - a chair, a course
     // instructor, whoever the student picked from the dropdown. Calling each
     // of them the student's advisor was wrong on its face for a cohort that
     // has no advisor assigned yet.
     const isMyAdvisor=!!fac&&(fac.email===s.advisor1_email||fac.email===s.advisor2_email);
     const roleBadge=isMyAdvisor
-      ? `<span class="bdg bdg-teal" style="font-size:9px;">Advisor</span>${chairBadge}`
-      : (fac?.is_chair?`<span class="bdg bdg-blue" style="font-size:9px;">Program Chair</span>`:'');
+      ? `<span class="bdg bdg-teal" style="font-size:12px;">Advisor</span>${chairBadge}`
+      : (fac?.is_chair?`<span class="bdg bdg-blue" style="font-size:12px;">Program Chair</span>`:'');
     return `<div class="card accent-teal" style="margin-bottom:12px;">
       <div class="card-hd teal-bg">
-        <div><div class="card-title" style="color:#085041;">  
+        <div><div class="card-title" style="color:#0F4D86;">  
           ${editingRequestId ? 'Edit meeting request' : 'New meeting request'}
         </div></div>
         <button class="btn-sm-out" onclick="closeRequestForm()">Cancel ×</button>
@@ -5283,7 +5800,7 @@ function buildRequestForm(){
         <div>
           <div class="fta-lbl" style="margin-bottom:8px;">Requesting with</div>
           <div class="prof-strip">
-            <div class="adv-av" style="background:${avBg};color:${avColor};width:34px;height:34px;font-size:11px;">${initials(fac?.name_en||'')}</div>
+            <div class="adv-av" style="background:${avBg};color:${avColor};width:34px;height:34px;font-size:12px;">${initials(fac?.name_en||'')}</div>
             <div style="flex:1;">
               <div style="font-size:13px;font-weight:600;margin-bottom:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                 ${esc(facLabel(fac))}
@@ -5301,8 +5818,8 @@ function buildRequestForm(){
         <div>
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
             <div class="fta-lbl" style="margin-bottom:0;">Step 2 — Pick slots <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--text3);">· click to choose start time</span></div>
-            ${stuTz ? `<span style="font-size:11px;color:var(--text3);">Times shown in ${tzLabel(stuTz)}</span>` : ''}
-            <span style="font-size:11px;color:var(--accent);font-weight:500;" id="slot-sel-count">${selectedMeetingSlots.length?selectedMeetingSlots.length+' selected':''}</span>
+            ${stuTz ? `<span style="font-size:12px;color:var(--text3);">Times shown in ${tzLabel(stuTz)}</span>` : ''}
+            <span style="font-size:12px;color:var(--accent);font-weight:500;" id="slot-sel-count">${selectedMeetingSlots.length?selectedMeetingSlots.length+' selected':''}</span>
           </div>
           ${buildSlotGrid(slots, fac?.timezone || null)}
         </div>
@@ -5359,14 +5876,14 @@ function buildRequestForm(){
       <div class="fav" style="background:${i===0?'var(--teal-l)':i===1?'var(--blue-l)':'var(--gray-l)'};color:${i===0?'var(--teal)':i===1?'var(--blue)':'var(--gray-m)'};">${initials(f.name_en)}</div>
       <div>
         <div style="font-size:12px;font-weight:500;">${esc(facLabel(f))}</div>
-        <div style="font-size:10px;color:var(--text3);display:flex;align-items:center;gap:4px;">
-          Advisor${f.is_chair?` <span style="font-size:9px;font-weight:500;background:var(--blue-l);color:var(--blue);padding:1px 5px;border-radius:10px;">Chair</span>`:''}
+        <div style="font-size:12px;color:var(--text3);display:flex;align-items:center;gap:4px;">
+          Advisor${f.is_chair?` <span style="font-size:12px;font-weight:500;background:var(--blue-l);color:var(--blue);padding:1px 5px;border-radius:0;">Chair</span>`:''}
         </div>
       </div>
     </div>`).join('');
   return `<div class="card accent-teal" style="margin-bottom:12px;">
     <div class="card-hd teal-bg">
-      <div><div class="card-title" style="color:#085041;">New meeting request</div>
+      <div><div class="card-title" style="color:#0F4D86;">New meeting request</div>
       <div class="card-sub">Select who you'd like to meet, then pick available slots.</div></div>
       <button class="btn-sm-out" onclick="closeRequestForm()">Cancel ×</button>
     </div>
@@ -5590,8 +6107,8 @@ function requestMailto(m){
     '',
     ...(m.student_agenda ? ['What I would like to discuss:', m.student_agenda, ''] : []),
     released
-      ? 'The old slot has been released. You can confirm a new one here: https://jkwahk02.github.io/Telos/'
-      : 'You can confirm a time here: https://jkwahk02.github.io/Telos/',
+      ? 'The old slot has been released. You can confirm a new one here: https://paideia.web.app/telos/'
+      : 'You can confirm a time here: https://paideia.web.app/telos/',
     '',
     studentData?.name_en || '',
   ].join('\r\n');
@@ -5600,6 +6117,38 @@ function requestMailto(m){
   return `mailto:${(m.faculty_email || '').trim()}`
     + `?subject=${encodeURIComponent('Meeting request in Telos')}`
     + `&body=${encodeURIComponent(lines)}`;
+}
+
+// A confirmed meeting: the student asks their advisor to cancel it, with a note. The gateway
+// (telos_student_cancel_meeting) takes it off both schedules and emails the advisor the note.
+function openCancelAsk(meetingId){
+  document.getElementById('mtg-cancel-'+meetingId).style.display='block';
+  document.getElementById('mtg-actions-'+meetingId).style.display='none';
+  document.getElementById('mtg-cancel-note-'+meetingId)?.focus();
+}
+function closeCancelAsk(meetingId){
+  document.getElementById('mtg-cancel-'+meetingId).style.display='none';
+  document.getElementById('mtg-actions-'+meetingId).style.display='flex';
+}
+async function sendCancelAsk(meetingId){
+  const note=(document.getElementById('mtg-cancel-note-'+meetingId)?.value||'').trim();
+  if(!note){ showToast('Please add a short note for your advisor.'); return; }
+  const btn=document.getElementById('mtg-cancel-send-'+meetingId);
+  if(btn){ btn.disabled=true; btn.textContent='Sending…'; }
+  try{
+    const r=await gw('rpc',{ fn:'telos_student_cancel_meeting', args:{ meetingId, note } });
+    gwWrote(TBL_MEETING);
+    scheduledMeetings=scheduledMeetings.filter(m=>m.id!==meetingId);
+    renderMeetings();
+    if(typeof renderOverview==='function') renderOverview();
+    showToast(r&&r.mailed===false
+      ? 'The meeting is cancelled, but the email did not go out. Please let your advisor know.'
+      : 'Sent. Your advisor has your note, and the meeting is cancelled.');
+  }catch(e){
+    gwWrote(TBL_MEETING);
+    if(btn){ btn.disabled=false; btn.textContent='Send to my advisor'; }
+    showToast(`Failed: ${e.message}`);
+  }
 }
 
 async function withdrawRequest(meetingId){
@@ -5835,7 +6384,7 @@ function renderHelp(){
             Telos helps you prepare for advising, request meetings, and keep track of your progress.
             Your advisor can see your profile and meeting context to support you better.
           </div>
-          <div class="help-hero-by">Part of <a href="https://jkwahk02.github.io/Paideia/" style="color:inherit;">Paideia</a>, the Taejae Learning Suite, with TaeSylla, Ergon and Arete<br>Created by Jiyoung Kwahk, Ph.D. · © 2026 Jiyoung Kwahk. All rights reserved.</div>
+          <div class="help-hero-by">Part of <a href="../../" style="color:inherit;">Paideia</a>, the Taejae Learning Suite, with TaeSylla, Ergon and Arete<br>Created by Jiyoung Kwahk, Ph.D. · © 2026 Jiyoung Kwahk. All rights reserved.</div>
         </div>
         <button class="help-hero-btn" onclick="toggleHelpHero()">
           ${helpHeroOpen ? 'Read less' : 'Read more'}
@@ -5879,7 +6428,7 @@ function renderHelp(){
               <path d="M4 17c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#3B6D11" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
           </div>
-          <div class="help-card-title">My Profile</div>
+          <div class="help-card-title">Profile</div>
           <div class="help-card-body">
             Share your goals, interests, strengths, and concerns with your advisor. Keeping this updated helps them understand you better.
           </div>
@@ -6072,23 +6621,22 @@ const FALLBACK_ALL_MEETINGS = [];
 const FALLBACK_AVAIL       = {};
 
 // ── START ──
-if(SUPABASE_URL!=='YOUR_SUPABASE_URL'){
-  document.getElementById('setup-banner').style.display='none';
-}
+// A kept Google sign-in enters the app directly; without one the sign-in card stays up.
 (async () => {
-  if(await restoreSession()){
+  showWall('checking');
+  const u = await gwRestore();
+  if(u){
     try{
-      document.getElementById('login-wall').style.display='none';
-      document.getElementById('src-dot').className='src-dot authed';
-      await loadData();
+      await enterStudentApp(u);   // a faculty member goes on to the faculty app from here
       return;
     }catch(e){
-      supabaseUser=null; clearSession();
-      document.getElementById('login-wall').style.display='flex';
-      document.getElementById('src-dot').className='src-dot';
+      console.warn('Telos: sign-in not restored -', e && e.message);
+      await gwSignOut();
+      showWall('ready', e && e.status === 401 ? '' : ((e && e.message) || ''));
+      return;
     }
   }
-  document.getElementById('wall-email').focus();
+  showWall('ready');
 })();
 </script>
 </body>
