@@ -1415,6 +1415,7 @@ body{font-family:Inter,'Noto Sans KR',system-ui,-apple-system,'Segoe UI',sans-se
       <button type="button" class="gbtn" id="wall-google" onclick="handleGoogleSignIn()" hidden><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Sign in with Google</span></button>
       <p class="hint">Use your @taejae.ac.kr account.</p>
       <div class="err" id="wall-error" role="alert"></div>
+      <p class="hint" id="wall-guest" hidden>Invited to an Ergon showroom? <a href="/ergon/">Open Ergon</a></p>
     </div>
   </div>
 </div>
@@ -1690,6 +1691,7 @@ const FB_VER = '10.14.1';
 let fbMod = null, fbAuth = null, fbUser = null, fbReady = null;
 // Who is signed in, as the gateway sees it: { email, name, faculty, chair, student, studentId, owner }
 let authUser = null;
+let gwGuest = '';   // a kept sign-in from outside Taejae (an Ergon guest): its address, for the sign-in card
 
 /* The Paideia Gateway's query engine (copy of Telos/lib/telos-query.js, "export" removed), so a read
    answered here from a held table gives exactly what the gateway would have. Copied 2026-12-05; when
@@ -2035,6 +2037,7 @@ function gwSignIn(){
     const p = new fbMod.GoogleAuthProvider(); p.setCustomParameters({ hd: ALLOWED_DOMAIN, prompt: 'select_account' });
     return fbMod.signInWithPopup(fbAuth, p);
   }).then(r => {
+    gwGuest = '';
     const email = String(r.user.email || '').toLowerCase();
     if (email.slice(-(ALLOWED_DOMAIN.length + 1)) !== '@' + ALLOWED_DOMAIN)
       return fbMod.signOut(fbAuth).then(() => { throw new Error('Please sign in with your @' + ALLOWED_DOMAIN + ' account (you used ' + email + ').'); });
@@ -2058,6 +2061,11 @@ function gwRestore(){
 }
 // Who this is, and - in the same round trip - every table the first screen reads
 function gwEnter(user, prefetch){
+  // A Gmail guest invited to an Ergon showroom shares this site's sign-in but may use Ergon only. Say so
+  // and keep the sign-in: signing out here would sign the guest out of Ergon as well.
+  const em = String(user.email || '').toLowerCase();
+  gwGuest = em.slice(-(ALLOWED_DOMAIN.length + 1)) === '@' + ALLOWED_DOMAIN ? '' : em;
+  if (gwGuest) { gwDropLocal(); return Promise.reject(new Error(em + ' is a guest account. Telos is for Taejae members: sign in with your @' + ALLOWED_DOMAIN + ' account.')); }
   fbUser = user; gwHeld = {};
   const me = gwRead({ op: 'me' });
   (prefetch || []).forEach(gwTable);
@@ -2075,10 +2083,12 @@ function gwSignOut(){
 // What this page holds, without touching the Google sign-in.
 function gwDropLocal(){ fbUser = null; authUser = null; gwHeld = {}; }
 // A failure on the way in. The sign-in is kept in localStorage and shared with every open tab of the
-// suite, so signing out is this page's to do only when the sign-in itself was refused (401) or this
-// account was (403). A gateway that could not answer is its own trouble: 2026-12-05, a blocked API key
-// made it answer 401 to everything, and opening Telos signed every other suite tab out.
-function gwDropAfter(e){ return e && (e.status === 401 || e.status === 403) ? gwSignOut() : Promise.resolve(gwDropLocal()); }
+// suite, so signing out is this page's to do only when the sign-in itself was refused (401). A 403 is
+// this app saying no to a good sign-in (an Ergon guest, an account without a role here): the other
+// apps may still be open with it, so only this page lets go (2026-12-07). A gateway that could not
+// answer is its own trouble: 2026-12-05, a blocked API key made it answer 401 to everything, and
+// opening Telos signed every other suite tab out.
+function gwDropAfter(e){ return e && e.status === 401 ? gwSignOut() : Promise.resolve(gwDropLocal()); }
 
 // ── 8 hours without use signs you out, in every tab of the suite (same key as Ergon and Arete) ──
 const GW_IDLE_MS = 8 * 3600 * 1000, GW_LAST_KEY = 'paideia_last_active';
@@ -2187,6 +2197,7 @@ function showWall(state, msg){
   btn.querySelector('span').textContent = state === 'busy' ? 'Signing in…' : 'Sign in with Google';
   sub.textContent = state === 'checking' ? 'Checking your sign-in…' : 'Sign in with your Taejae Google account';
   if (msg !== undefined) err.textContent = msg;
+  document.getElementById('wall-guest').hidden = !(gwGuest && state === 'ready');
   if (state === 'ready') setTimeout(() => btn.focus(), 0);
 }
 
@@ -2196,7 +2207,7 @@ async function enterStudentApp(user){
   const me = await gwEnter(user, GW_PREFETCH);
   if (!me.student) {
     if (me.faculty) { location.replace(new URL('../', location.href.split('#')[0]).href); return false; }
-    await gwSignOut();
+    gwDropLocal();   // keep the Google sign-in: other suite apps may be open with it
     throw new Error(`No student record found for ${me.email}. Please contact the program office.`);
   }
   showWall('hidden');
